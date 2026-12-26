@@ -40,7 +40,7 @@ Para una publicación manual, ejecuta `node tools/version-assets.mjs` antes de e
 
 El flujo de GitHub Actions en .github/workflows/deploy.yml se ejecuta al subir cambios a develop. Valida la sintaxis de los scripts y prepara una carpeta de publicación con la portada, las guías, las demos, los recursos y los archivos de configuración de Pages. GitHub también permite iniciarlo manualmente en develop.
 
-Para publicar se usan los secretos de Actions CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN. El token necesita el permiso de edición de Cloudflare Pages en la cuenta del proyecto. Mientras falte alguno, solo se ejecutan las comprobaciones y aparece un aviso en el resumen del flujo. Nunca guardes los valores en este repositorio.
+El entorno de GitHub Actions `studioai3d-production` solo permite la rama `develop`. El identificador `CLOUDFLARE_ACCOUNT_ID` es un secreto del repositorio. La credencial `CLOUDFLARE_API_TOKEN` debe guardarse como secreto del entorno con permiso de escritura en Pages. El permiso de Cloudflare abarca los proyectos de Pages de la cuenta. Nunca guardes los valores en este repositorio. Si falta una credencial, el paso de publicación falla y el sitio anterior permanece disponible.
 
 Wrangler sube la carpeta al proyecto studioai3d. En este proyecto de carga directa, Cloudflare llama main al destino de producción. En GitHub la única rama de origen es develop. El último paso comprueba el identificador de despliegue en la portada de https://studioai3d.com y la respuesta de la ruta de altas.
 
