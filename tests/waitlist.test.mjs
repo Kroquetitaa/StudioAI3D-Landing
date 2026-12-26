@@ -17,20 +17,37 @@ const join = (fields = {}) => ({
   ...fields
 });
 const leave = key => ({ action: 'leave', key });
+const unsubscribe = key => ({ action: 'unsubscribe', key });
+const accepted = () => Response.json({ id: randomUUID() });
 
 // Cada prueba tiene una base vacía. Se ejecuta el SQL real del Worker, sin
 // credenciales ni red. Como D1, batch ejecuta las sentencias en una transacción.
-function fixture(t) {
+function fixture(t, { mail = false, respond = accepted } = {}) {
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
+  db.exec('PRAGMA foreign_keys = ON');
+  const counts = db.prepare('SELECT total_changes() AS total, changes() AS direct');
   const binding = {
     prepare(sql) {
       let args = [];
+      function execute() {
+        // La tabla puede crearse en una sentencia anterior del mismo lote.
+        const before = counts.get().total;
+        const results = db.prepare(sql).all(...args).map(row => ({ ...row }));
+        const { total, direct } = counts.get();
+        const changes = total === before ? 0 : direct;
+        return { success: true, meta: { changes }, results };
+      }
       return {
         bind(...values) { args = values; return this; },
-        run() {
-          const { changes } = db.prepare(sql).run(...args);
-          return { success: true, meta: { changes } };
+        run: execute,
+        all: execute,
+        first(column) {
+          const [row] = execute().results;
+          if (!row) return null;
+          if (column === undefined) return row;
+          if (!Object.hasOwn(row, column)) throw new Error('D1_COLUMN_NOTFOUND');
+          return row[column];
         }
       };
     },
@@ -47,9 +64,20 @@ function fixture(t) {
     }
   };
 
+  // Interceptar incluso las pruebas sin proveedor evita cualquier salida a la red.
+  const env = { WAITLIST: binding };
+  if (mail) env.RESEND_API_KEY = 'mock';
+  const sent = [];
+  const provider = t.mock.method(globalThis, 'fetch', async (input, init) => {
+    const req = new Request(input, init);
+    sent.push({ req, body: await req.json() });
+    return respond(sent.length);
+  });
+  t.after(() => assert.equal(provider.mock.callCount(), mail ? sent.length : 0));
   return {
-    env: { WAITLIST: binding },
+    env, sent,
     rows: () => db.prepare('SELECT * FROM waitlist ORDER BY email').all(),
+    jobs: () => db.prepare('SELECT * FROM waitlist_welcome').all(),
     counters: () => db.prepare('SELECT * FROM waitlist_limits').all(),
     tables: () => db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()
   };
@@ -205,6 +233,130 @@ test('las solicitudes simultáneas no duplican el correo ni sustituyen la clave'
   const original = rows();
   await Promise.all(Array.from({ length: 8 }, () => request(env, join({ newsletter: true }))));
   assert.deepEqual(rows(), original);
+});
+
+function unsubscribeToken({ text, html }, locale) {
+  const link = text.match(/^https:\/\/studioai3d\.com\/\?lang=([\w-]+)#unsubscribe=([a-f0-9]{64})$/m);
+  assert.ok(link, 'La versión de texto debe incluir el enlace de baja');
+  assert.equal(link[1], locale);
+  assert.ok(html.includes('href="' + link[0] + '"'));
+  return link[2];
+}
+
+for (const [locale, subject, date] of [
+  ['es', /lista de espera/i, '10 de enero de 2027'],
+  ['de', /Warteliste/i, '10. Januar 2027'],
+  ['en-GB', /waiting list/i, '10 January 2027'],
+  ['en-US', /waitlist/i, 'January 10, 2027'],
+  ['fr', /liste d[’']attente/i, '10 janvier 2027']
+]) {
+  test('bienvenida sin suscripción a novedades en ' + locale, async t => {
+    const { env, sent, jobs, rows } = fixture(t, { mail: true });
+    const user = join({ locale, email: '  PLAYER+Test@example.COM ' });
+    await request(env, user);
+    assert.equal(rows()[0].newsletter, 0);
+    assert.equal(sent.length, 1);
+    const [{ req, body }] = sent;
+    assert.equal(req.url, 'https://api.resend.com/emails');
+    assert.equal(req.method, 'POST');
+    assert.equal(req.headers.get('Authorization'), 'Bearer mock');
+    assert.match(req.headers.get('Content-Type'), /^application\/json\b/);
+    assert.ok(req.headers.get('Idempotency-Key'));
+    assert.equal(body.from, 'StudioAI 3D <beta@studioai3d.com>');
+    assert.deepEqual(body.to, ['player+test@example.com']);
+    assert.equal(body.reply_to, 'beta@studioai3d.com');
+    assert.match(body.subject, subject);
+    assert.ok(body.html.includes('lang="' + locale + '"'));
+    assert.ok(body.text.includes(date));
+    assert.ok(body.html.includes(date));
+    assert.ok(!JSON.stringify(body).includes(user.key));
+    const token = unsubscribeToken(body, locale);
+    assert.equal(jobs()[0].state, 'accepted');
+    assert.ok(!JSON.stringify(jobs()).includes(token));
+  });
+}
+
+test('el señuelo, los duplicados, los cambios y la baja local no añaden envíos', async t => {
+  const { env, sent, rows, jobs } = fixture(t, { mail: true });
+  await request(env, join({ website: 'bot.example.org' }));
+  assert.equal(sent.length, 0);
+  const user = join({ newsletter: true });
+  await Promise.all([request(env, user), request(env, user)]);
+  assert.equal(sent.length, 1);
+  await request(env, join({ email: user.email.toUpperCase() }));
+  assert.equal(rows()[0].newsletter, 1);
+  await request(env, { ...user, newsletter: false, locale: 'de' });
+  assert.equal(rows()[0].newsletter, 0);
+  await request(env, leave(user.key));
+  assert.equal(rows().length, 0);
+  assert.equal(jobs().length, 0);
+  assert.equal(sent.length, 1);
+});
+
+test('el enlace de baja es idempotente y solo cancela el alta que lo originó', async t => {
+  const { env, sent, rows, jobs } = fixture(t, { mail: true });
+  const a = join({ newsletter: true });
+  const b = join({ email: 'other@example.org' });
+  await request(env, a);
+  await request(env, b);
+  assert.equal(sent.length, 2);
+  const key = unsubscribeToken(sent[0].body, a.locale);
+  await request(env, unsubscribe(a.key), 400);
+  await request(env, unsubscribe(key.slice(1)), 400);
+  await request(env, unsubscribe('g'.repeat(64)), 400);
+  await request(env, leave(key), 400);
+  await request(env, unsubscribe('0'.repeat(64)));
+  assert.equal(rows().length, 2);
+  await request(env, unsubscribe(key));
+  await request(env, unsubscribe(key));
+  assert.deepEqual(rows().map(row => row.email), [b.email]);
+  assert.equal(jobs().length, 1);
+  assert.equal(sent.length, 2);
+  await request(env, join({ email: a.email }));
+  await request(env, unsubscribe(key));
+  assert.equal(rows().length, 2);
+  assert.equal(sent.length, 3);
+});
+
+test('un fallo temporal conserva el alta y el reintento usa el mismo mensaje y clave', async t => {
+  const { env, sent, rows, jobs } = fixture(t, {
+    mail: true,
+    respond: n => n === 1 ? new Response(null, { status: 503 }) : accepted()
+  });
+  t.mock.method(console, 'warn', () => {});
+  const start = Date.now();
+  const clock = t.mock.method(Date, 'now', () => start);
+  const user = join();
+  await request(env, user, 200);
+  assert.equal(rows()[0].email, user.email);
+  assert.equal(jobs()[0].state, 'pending');
+  await request(env, user);
+  assert.equal(sent.length, 1);
+  clock.mock.mockImplementation(() => start + 60_001);
+  await request(env, user);
+  assert.equal(sent.length, 2);
+  const id = sent[0].req.headers.get('Idempotency-Key');
+  assert.ok(id);
+  assert.equal(sent[1].req.headers.get('Idempotency-Key'), id);
+  assert.deepEqual(sent[1].body, sent[0].body);
+  assert.equal(jobs()[0].state, 'accepted');
+  await request(env, user);
+  assert.equal(sent.length, 2);
+});
+
+test('un error de red mantiene el alta y la baja cancela el envío pendiente', async t => {
+  const { env, sent, rows, jobs } = fixture(t, {
+    mail: true,
+    respond: () => { throw new TypeError('offline'); }
+  });
+  t.mock.method(console, 'warn', () => {});
+  const user = join();
+  await request(env, user, 200);
+  assert.equal(rows()[0].email, user.email);
+  assert.equal(jobs()[0].state, 'pending');
+  await request(env, leave(user.key));
+  assert.equal(jobs().length, 0);
+  assert.equal(sent.length, 1);
 });
 
 test('limita altas y bajas por separado y retira contadores caducados', async t => {

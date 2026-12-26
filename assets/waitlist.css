@@ -122,6 +122,25 @@
 #leaveList { font-size: 13px; min-height: 40px }
 #signupStatus:not(:empty) { margin-top: 15px; color: #ffad90; font-size: 14px; font-weight: 700 }
 #signupStatus[data-success=true] { color: #79e1ba }
+#unsubscribeDialog { padding: clamp(22px,5vw,32px) }
+#unsubscribeDialog h2 {
+  font-size: clamp(24px,4vw,30px);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+#unsubscribeDialog p { margin-top: 14px; color: #c5c6cf; font-size: 15px; line-height: 1.55 }
+#unsubscribeDialog [role=status] { color: #ffad90 }
+#unsubscribeDialog [role=status]:empty, #unsubscribeDialog [hidden] { display: none }
+#unsubscribeDialog div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 24px }
+#unsubscribeDialog button { min-height: 44px; padding: 0 17px; font-size: 14px }
+#unsubscribeDialog button:not(.cta) { border-radius: 9px; border: 1px solid #ffffff36 }
+#unsubscribeDialog button:not(.cta):hover { background: #ffffff10 }
+#unsubscribeDialog button:disabled { opacity: .7; cursor: progress }
+#unsubscribeDialog button:focus-visible { outline: 2px solid #ffa16f; outline-offset: 3px }
+@media(max-width:440px) {
+  #unsubscribeDialog button { width: 100% }
+}
 .signupTrap { position: absolute; clip-path: inset(100%); pointer-events: none; width: 1px; height: 1px }
 @media(min-width:781px) and (max-width:1070px) {
   .heroRelease { font-size: 2.45vw }

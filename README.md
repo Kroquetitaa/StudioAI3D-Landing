@@ -30,6 +30,14 @@ En Cloudflare Pages, abre el proyecto `studioai3d` y comprueba en **Settings →
 
 Para consultar los totales sin mostrar direcciones, ejecuta en la consola de D1 `SELECT locale, COUNT(*) AS altas, SUM(newsletter) AS newsletter FROM waitlist GROUP BY locale;`. La lista registra las altas. El envío del aviso de lanzamiento se gestiona por separado. Para la newsletter usa únicamente filas con `newsletter = 1`. No incluyas exportaciones de D1 en el repositorio ni en la carpeta pública.
 
+## Correo de bienvenida
+
+El remitente es `StudioAI 3D <beta@studioai3d.com>`. La recepción y el envío se configuran por separado. Mantén activo Email Routing para recibir las respuestas. Para enviar, verifica el dominio en Resend y define `RESEND_API_KEY` como secreto de producción de Cloudflare Pages con permiso de solo envío restringido a ese dominio. Vuelve a desplegar para aplicar el secreto. No se debe compartir esta clave con el navegador ni con Gmail.
+
+Cada alta nueva puede generar un único mensaje de bienvenida en el idioma seleccionado, incluso si se deja desmarcada la newsletter. El mensaje contiene un enlace de baja que requiere confirmación. Sin el secreto de producción se registran las altas y se omite el correo. Activarlo no envía automáticamente a direcciones registradas mientras estuvo desactivado.
+
+La consulta `SELECT state, last_status, COUNT(*) FROM waitlist_welcome GROUP BY state, last_status;` muestra los totales sin direcciones. El estado `accepted` indica que el proveedor aceptó el mensaje. La entrega se comprueba en el proveedor. Los errores temporales quedan pendientes de hasta tres reintentos durante las 23 horas siguientes. Se aprovechan las siguientes solicitudes de alta para procesarlos con la misma clave de idempotencia. Una baja elimina el registro de envío asociado.
+
 ## Escena interactiva
 
 La portada simula el trabajo de tres agentes sobre el diorama. La cinemática de cuatro tomas y el juego Guardia del faro usan la misma escena de Three.js. Con movimiento reducido, inicia la construcción con el botón Construir. El juego admite teclado y controles táctiles.
