@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IA para Unreal Engine 5 · De Blender a un nivel 3D | StudioAI 3D</title>
-  <meta name="description" content="Lleva una escena de Blender a un proyecto editable de Unreal Engine 5. Consulta los requisitos de Windows, recorre el nivel y rueda una cinemática.">
+  <meta name="description" content="Lleva tu escena de Blender a Unreal Engine 5. Prueba las puertas en primera persona y revisa hasta 12 fotos de 2560 × 1440 antes de rodar la cinemática.">
   <link rel="canonical" href="https://studioai3d.com/ia-para-unreal-engine/">
   <meta name="theme-color" content="#101114">
   <meta name="robots" content="max-image-preview:large">
@@ -12,15 +12,15 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="StudioAI 3D">
   <meta property="og:title" content="IA para Unreal Engine 5 · De Blender a un nivel 3D | StudioAI 3D">
-  <meta property="og:description" content="Lleva una escena de Blender a un proyecto editable de Unreal Engine 5. Consulta los requisitos de Windows, recorre el nivel y rueda una cinemática.">
+  <meta property="og:description" content="Lleva tu escena de Blender a Unreal Engine 5. Prueba las puertas en primera persona y revisa hasta 12 fotos de 2560 × 1440 antes de rodar la cinemática.">
   <meta property="og:url" content="https://studioai3d.com/ia-para-unreal-engine/">
   <meta property="og:image" content="https://studioai3d.com/assets/frames/archipielago.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/studioai3d.svg">
-  <link rel="stylesheet" href="../assets/guides.css?v=dad3e9c097f0">
+  <link rel="stylesheet" href="../assets/guides.css?v=ccd2e5990f0e">
   <link rel="stylesheet" href="../assets/beta.css?v=0862cb9843a6">
     <link rel="stylesheet" href="../assets/navigation.css?v=d4fb7aaf4993">
-  <script defer src="../assets/translations.js?v=cef7720eae06"></script>
+  <script defer src="../assets/translations.js?v=14ee5b1fe194"></script>
     <script defer src="../assets/language.js?v=ff5c4425675a"></script>
     <script defer src="../assets/downloads.js?v=2dca30aa5b55"></script>
   <script type="application/ld+json">
@@ -32,7 +32,7 @@
         "@id": "https://studioai3d.com/ia-para-unreal-engine/#pagina",
         "url": "https://studioai3d.com/ia-para-unreal-engine/",
         "name": "IA para Unreal Engine 5 · De Blender a un nivel 3D | StudioAI 3D",
-        "description": "Lleva una escena de Blender a un proyecto editable de Unreal Engine 5. Consulta los requisitos de Windows, recorre el nivel y rueda una cinemática.",
+        "description": "Lleva tu escena de Blender a Unreal Engine 5. Prueba las puertas en primera persona y revisa hasta 12 fotos de 2560 × 1440 antes de rodar la cinemática.",
         "inLanguage": "es",
         "isPartOf": {
           "@type": "WebSite",
@@ -134,10 +134,10 @@
       </div>
       <div>
         <ol class="steps">
+            <li><div><h3>Da vida a la entrada</h3><p>En Idea, pide que la puerta se abra al acercarte y que haya velas junto a la entrada. Si la escena ya existe, abre Vida en Obra y pulsa «Dar vida» para añadir el cambio antes de montarla en Unreal.</p></div></li>
             <li><div><h3>Prepara la escena</h3><p>Termina las zonas que quieras probar. Elige la hora del día y monta la obra en Unreal. Blender prepara las mallas, las texturas, las luces y las cámaras.</p></div></li>
             <li><div><h3>Comprueba la construcción</h3><p>El estudio organiza los elementos según el momento en que se colocaron. Puedes repetir la construcción en Unreal y abrir el proyecto <code>.uproject</code> para seguir en el editor.</p></div></li>
             <li><div><h3>Recorre el nivel</h3><p>Entra en primera persona y prueba el recorrido a pantalla completa. Revisa las colisiones en los bordes de las escaleras, la altura de los dinteles y el paso por las puertas.</p></div></li>
-            <li><div><h3>Rueda con el mismo escenario</h3><p>Si ya has preparado un guion en Cine, aprovecha sus cámaras para rodarlo en Unreal. Comprueba primero la luz y los materiales en un encuadre representativo.</p></div></li>
           </ol>
       </div>
     </section>
@@ -150,13 +150,33 @@
         <div>
           <p class="label">Prueba de recorrido</p>
           <h2>¿Puedes cruzar la puerta?</h2>
-          <p>Para comprobar la escala nada más construir una escena, usa el modo en primera persona del estudio. En la taberna puedes acercarte al umbral y comprobar cuánto espacio queda entre la puerta y los barriles.</p>
-          <p>Cuando el recorrido funcione, monta la obra en Unreal y repite la prueba con su personaje en primera persona. Así podrás ajustar las colisiones en el editor antes de añadir la lógica del juego.</p>
+          <p>Prueba primero el recorrido en el visor del estudio. Acércate a la puerta de la taberna y comprueba que al girar deja paso entre el marco y los barriles.</p>
+          <p>Repite la prueba en Unreal al anochecer. Las puertas preparadas se abren al acercarte y las llamas de las velas parpadean. Durante la partida aún no puedes empujar los barriles ni romper los cristales.</p>
           <a class="textlink" href="../index.html#game">Explorar el modo de juego <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
     </section>
-    <section class="wrap chapter questions" aria-labelledby="preguntas">
+    <section class="wrap chapter" aria-labelledby="fotos">
+      <div>
+        <p class="label">Cámaras de Unreal</p>
+        <h2 id="fotos">Prueba la luz antes de rodar.</h2>
+        <p>Con la obra montada y el guion listo en Cine, abre Unreal en Videojuego y pulsa «Hacer fotos rayo a rayo». El motor guarda una foto de cada uno de los 12 primeros planos de cámara. Omite las cartelas.</p>
+        <p>Amplía la foto del umbral. ¿Se distingue el interior desde fuera? Si quieres comparar dos pruebas, guarda una copia de las fotos antes de repetirlas. La nueva tanda sustituye a la anterior en Exportar.</p>
+        <a class="textlink" href="../ia-para-trailers/index.html#proceso">Preparar un guion en Cine <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div>
+        <p class="sample-facts">Hasta 12 fotos <span>2560 × 1440 · JPG</span></p>
+        <div class="field-note">
+          <h3>Rápida</h3>
+          <p>Rueda con la luz que ves al caminar. Úsala para comprobar el ritmo de los cortes y los movimientos de cámara.</p>
+        </div>
+        <div class="field-note">
+          <h3>Luz rayo a rayo</h3>
+          <p>Calcula la luz de cada fotograma. Revisa antes las fotos y reserva tiempo para el render. Incluso una cinemática corta puede tardar horas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap chapter questions study" aria-labelledby="preguntas">
       <div>
         <p class="label">Antes de empezar</p>
         <h2 id="preguntas">Preguntas frecuentes.</h2>
@@ -174,6 +194,7 @@
             <p class="label">Windows y macOS</p>
             <h2 id="prueba">Explora el estudio.</h2>
             <p>La versión 1.0.0 BETA para Windows y macOS estará disponible el <time datetime="2027-01-10">10 de enero de 2027</time>. Ya puedes <a class="beta-inline" href="../index.html#downloads">ver la interfaz</a> en tu navegador.</p>
+            <a class="textlink" href="../index.html#waitlist">Apúntate a la lista de espera <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
           <button type="button" class="primary" data-beta aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 7 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Descargar beta</button>
         </div>

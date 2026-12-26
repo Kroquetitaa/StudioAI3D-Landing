@@ -1,0 +1,132 @@
+/* Object drawing and shot finishing demos */
+#movieLine .sheetLink { display:inline-flex; align-items:center; gap:7px; color:#e3e5ee; font-weight:700 }
+#movieLine .sheetLink:hover { color:var(--accent) }
+#movieLine { flex-wrap:wrap; row-gap:10px }
+#blueprint,#grading { scroll-margin-block-start:92px }
+.sheetDesk {
+  display:grid; grid-template-columns: minmax(0,1.52fr) minmax(340px,1fr);
+  border-radius:21px; border:1px solid #ffffff20; background:#17191e; overflow:hidden;
+}
+.sheetDrawing {
+  display:flex; flex-direction:column; position:relative; isolation:isolate; justify-content:center;
+  gap:4px; background-color:#101f31; padding:24px;
+  background-image:linear-gradient(#8dbef20e 1px,transparent 1px),linear-gradient(90deg,#8dbef20e 1px,transparent 1px),
+    linear-gradient(#8dbef208 1px,transparent 1px),linear-gradient(90deg,#8dbef208 1px,transparent 1px),
+    radial-gradient(ellipse at 48% 42%,#204464,transparent 82%);
+  background-position:center; background-size:88px 88px,88px 88px,22px 22px,22px 22px,cover;
+}
+.sheetDrawing::before {
+  content:""; position:absolute; inset:12px; pointer-events:none; opacity:.65;
+  --corner:linear-gradient(#90cfff,#90cfff);
+  background:var(--corner) 0 0,var(--corner) 100% 0,var(--corner) 0 100%,var(--corner) 100% 100%,
+    var(--corner) 0 0,var(--corner) 100% 0,var(--corner) 0 100%,var(--corner) 100% 100%;
+  background-size:11px 1px,11px 1px,11px 1px,11px 1px,1px 11px,1px 11px,1px 11px,1px 11px;
+  background-repeat:no-repeat;
+}
+.sheetNumber { position:absolute; left:26px; bottom:22px; font:12px var(--mono); color:#a0c4e3; letter-spacing:.1em }
+.sheetModes { display:flex; align-self:center; padding:4px; border-radius:12px; border:1px solid #6091be5c; background:#0b1828 }
+.sheetModes button { color:#bcd8f0; border-radius:8px; padding:9px 16px; gap:8px; font-size:14px; font-weight:700 }
+.sheetModes button[aria-pressed=true] { background:#294865; color:white; box-shadow:inset 0 0 0 1px #98ceff27 }
+.sheetModes button:hover { color:white }
+.sheetModes .ic { width:17px; height:17px }
+#towerSheet { display:block; margin-inline:auto; width:100%; height:clamp(448px,36vw,570px); color:#b4dffe }
+#towerSheet text { fill:currentColor; stroke:none; text-anchor:middle; font:600 16px var(--mono) }
+#towerSheet .axis { stroke-dasharray:8 6 2 6; opacity:.27; stroke-width:1 }
+#towerSheet .total { stroke-width:1; color:#a0caed }
+.sheetPart { cursor:pointer; color:#a2d4f5 }
+.sheetPart .solid { fill:#1b3650 }
+.sheetPart .tint { fill:currentColor; fill-opacity:.24 }
+.sheetPart .marker { fill:#13314e }
+.sheetPart .glass { fill:url(#glassLight) }
+.sheetPart .partMeasure { opacity:0; pointer-events:none; stroke-width:1 }
+.sheetPart.picked .partMeasure { opacity:1 }
+.sheetPart:hover { color:white }
+.sheetPart.picked { color:#ffac6a }
+.sheetPart.picked .solid { fill:#573c31 }
+.sheetPart.picked .marker { fill:#ffac6a }
+#towerSheet .sheetPart.picked > text { fill:#251609 }
+#towerSheet.exploded .total { opacity:0 }
+#towerSheet.exploded .sheetPart { transform:translateY(var(--lift)) }
+@media(prefers-reduced-motion:no-preference) {
+  .sheetPart { transition:transform .55s cubic-bezier(.22,.68,.26,1), color .2s }
+  #towerSheet .total,.partMeasure { transition:opacity .22s }
+}
+.sheetSide { align-self:center; padding:clamp(24px,3vw,54px); min-width:0 }
+.sheetHeading h3 { font-size:clamp(24px,2.1vw,36px); letter-spacing:-.045em; line-height:1.2 }
+.sheetHeading span { display:block; color:#aeb3bf; font-size:13px; margin-top:5px }
+#partPick { margin:22px 0; display:grid; gap:4px }
+#partPick button {
+  text-align:left; justify-content:start; font-size:15px; font-weight:650; color:#ced2db;
+  gap:16px; padding:11px 14px; border-radius:10px;
+}
+#partPick small { font:13px var(--mono); opacity:.77 }
+#partPick i { width:14px; height:14px; background:var(--material); border-radius:50%; margin-left:auto; box-shadow:0 0 0 3px #ffffff12 }
+#partPick button:hover { background:#ffffff08 }
+#partPick button[aria-pressed=true] { background:#ff8c4e16; box-shadow:inset 0 0 0 1px #ff8c4e52; color:#ff9b65 }
+.sheetSpec { padding:16px 0; margin:0 0 20px; border-block:1px solid #ffffff18; display:grid; gap:8px }
+.sheetSpec div { display:flex; gap:12px; justify-content:space-between; font-size:14px }
+.sheetSpec dt { color:#acb3c2 }
+.sheetSpec dd { margin:0; font-weight:700; text-align:right }
+.sheetSpec div:not(:last-child) dd { font:15px/1.5 var(--mono) }
+.sheetSide .textAction { margin:0 }
+#gradeImage { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; pointer-events:none }
+#gradeRange:not([hidden]) {
+  position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; z-index:1; cursor:ew-resize;
+  touch-action:pan-y;
+}
+#gradeDivider { position:absolute; inset-block:0; width:2px; margin-left:-1px; background:white; box-shadow:0 0 4px #0006; pointer-events:none; z-index:1 }
+#gradeDivider:before { content:"‹  ›"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; border-radius:100%; color:#20242a; box-shadow:0 1px 10px #0005; text-align:center; font:800 17px/32px var(--mono); width:32px }
+#gradeRange:focus-visible + #gradeDivider:before { outline:3px solid var(--accent) }
+.gradeDesk { padding:19px 0 0 }
+.gradeTitle { display:flex; gap:10px; align-items:center; justify-content:space-between }
+.gradeTitle h3 { font-size:17px; letter-spacing:-.035em }
+#compareGrade { color:#c2c6d0; font-size:13px; gap:6px; min-height:36px }
+#compareGrade .ic { width:17px; height:17px }
+#compareGrade:disabled { opacity:.65; cursor:default }
+#compareGrade[aria-pressed=true],#compareGrade:enabled:hover { color:var(--accent) }
+#gradePick { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin:9px 0 10px }
+#gradePick button { flex-direction:column; gap:6px; font-size:clamp(10px,1vw,13px); font-weight:680; justify-content:flex-start; color:#bac0cd; min-width:0 }
+#gradePick i { display:block; width:100%; height:27px; background:linear-gradient(120deg,var(--low) 12%,var(--high) 95%); border-radius:6px; box-shadow:inset 0 0 0 1px #ffffff23 }
+#gradePick button:hover { color:white }
+#gradePick button[aria-pressed=true] { color:var(--accent) }
+#gradePick button[aria-pressed=true] i { box-shadow:inset 0 0 0 2px var(--orange),inset 0 0 0 4px #17191e }
+.gradeDesk p { font-size:13px; color:var(--muted); line-height:1.55 }
+#photoEstimateHint { margin-top:12px; padding-left:12px; border-left:2px solid var(--accent); color:#c8cbd3; font-size:13px; line-height:1.55 }
+#formats .outputTabs { grid-template-columns:repeat(9,minmax(0,1fr)) }
+#formats .outputTabs button { padding-inline:4px }
+@media(max-width:1279px) {
+  #movieLine .sheetLink + i { display:none }
+  #movieLine .sheetLink ~ span { flex-basis:100% }
+}
+@media(max-width:1050px) {
+  #formats .outputTabs { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #gradePick { grid-template-columns:repeat(12,minmax(0,1fr)); gap:10px 6px }
+  #gradePick button { grid-column:span 3; font-size:12px }
+  #gradePick button:nth-child(n+5) { grid-column:span 4 }
+}
+@media(min-width:781px) and (max-width:1080px) {
+  #roles button { font-size:13px; gap:8px; padding-inline:8px; text-align:left }
+}
+@media(max-width:780px) {
+  .sheetDesk { grid-template-columns:100%; border-radius:16px }
+  .sheetDrawing { padding:18px 4px 8px }
+  #towerSheet { width:100%; height:auto; max-height:430px }
+  #towerSheet text { font-size:19px }
+  .sheetModes button { font-size:12px; padding:8px 11px; gap:5px }
+  .sheetNumber { font-size:10px; bottom:17px; left:19px }
+  .sheetSide { padding:22px 18px }
+  .sheetHeading h3 { font-size:23px }
+  #partPick { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin:15px 0 }
+  #partPick button { padding:9px 6px; font-size:13px; gap:7px; overflow-wrap:anywhere; background:#ffffff06 }
+  #partPick button i { display:none }
+  #partPick small { font-size:11px }
+  .gradeTitle h3 { font-size:15px }
+  #compareGrade { font-size:12px }
+  #gradePick button { font-size:11px; overflow-wrap:anywhere }
+  #partPick button:last-child { grid-column:1/-1 }
+  .sheetSpec div,.sheetSpec div:not(:last-child) dd { font-size:13px }
+}
+@media(max-width:420px) {
+  #performance .config .pair { grid-template-columns:1fr; flex-direction:column }
+  .sheetModes .ic { display:none }
+}

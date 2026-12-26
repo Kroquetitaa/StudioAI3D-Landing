@@ -195,6 +195,46 @@ details p { padding-bottom: 24px; font-size: .94em }
 footer .wrap { padding-block: 30px }
 footer .textlink { color: var(--text); margin: 0; font-size: 13px }
 
+.study { border-top: 1px solid var(--line); align-items: center }
+.study.questions { align-items: start }
+.study > *, .field-note { overflow-wrap: anywhere }
+.field-note { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 26px }
+.field-note p:not(.note), .study h3 + p, .deliverables dd { margin-top: 9px; font-size: .95em; color: var(--text) }
+.measurement svg {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid #849eba4f;
+  background: radial-gradient(ellipse at top, #213041, #131920);
+}
+.sample-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 25px;
+  font: 600 14px/1.5 var(--mono);
+  color: var(--orange);
+}
+.sample-facts + .field-note { border: 0; margin-top: 0; padding-top: 0 }
+.sample-facts span { white-space: nowrap; color: var(--ink) }
+.deliverables { margin-top: 24px }
+.deliverables > div {
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  align-items: baseline;
+  gap: 4px 20px;
+  border-top: 1px solid var(--line);
+}
+.deliverables dd { margin: 0 }
+.deliverables dt { font: 600 .92em/1.5 var(--mono); color: var(--orange) }
+@media (max-width: 1000px) {
+  .deliverables > div { grid-template-columns: 1fr }
+}
+
 /* El último tren */
 .cinema { padding-block: clamp(42px,4vw,70px) clamp(56px,6vw,92px); max-width: 1140px }
 .film-title { align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 32px }

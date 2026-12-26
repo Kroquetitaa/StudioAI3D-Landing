@@ -5,12 +5,15 @@ let sizeNo = 1;
 function estimate(size, level, detail, inside, closeReview = true) {
   const [zones, parallel] = sizeConfig[size];
   const perRound = [4, 9, 14][level];
-  const extra = (detail === 2 ? 1 : detail === 1 && level !== 0 ? .25 : 0)
+  const photo = detail === 3;
+  const extra = (photo ? 1.5 : detail === 2 ? 1 : detail === 1 && level !== 0 ? .25 : 0)
     + (inside ? .6 : 0) + (closeReview && detail !== 0 ? .2 : 0);
   const templates = zones > 10 ? Math.floor(zones / 2) : 0;
   const phases = zones > 14 ? Math.ceil(zones / 7) : 0;
-  const perZone = [45000, 130000, 190000][level] * ((detail === 2 ? 1.9 : 1) * (phases ? 1.15 : 1));
-  const rounds = Math.ceil(zones / parallel) + (extra ? 1 : 0);
+  const perZone = [45000, 130000, 190000][level] * ((detail === 2 || photo ? 1.9 : 1) * (phases ? 1.15 : 1));
+  // puestos.estimar reserva tres vueltas para comparar y corregir las formas.
+  // Las obras por fases usan su propio cálculo de tiempo.
+  const rounds = Math.ceil(zones / parallel) + (photo ? 3 : extra ? 1 : 0);
   const minutes = phases
     ? phases * ((extra ? 2 : 1) * perRound + 8) + 5
     : (rounds + (templates ? .7 : 0)) * perRound + 2 + zones / 4 + 3 * level;
@@ -23,6 +26,8 @@ function estimate(size, level, detail, inside, closeReview = true) {
   const $ = sel => root.querySelector(sel);
   const $$ = sel => [...root.querySelectorAll(sel)];
   const review = $('#closeReview'), cap = $('#tokenCap'), gauge = $('#capGauge');
+  const quality = $('#quality'), detailSelect = $('#detail'), photoHint = $('#photoEstimateHint');
+  let qualityBeforePhoto = null;
   let reviewPreference = review.checked;
   const lang = window.studioLang || 'es';
   const t = key => window.studioText?.(key) ?? key;
@@ -63,11 +68,25 @@ function estimate(size, level, detail, inside, closeReview = true) {
 
   function displayEstimate() {
     const [zones, max, range, example] = sizeConfig[sizeNo];
-    const level = +$('#quality').value, detail = +$('#detail').value;
+    const detail = +detailSelect.value;
+    // Como en Idea, la selección inicial es editable. Cambiar el tamaño o
+    // el presupuesto no debe volver a aplicar los ajustes predeterminados.
+    if (detail === 3 && qualityBeforePhoto === null) {
+      qualityBeforePhoto = quality.value;
+      quality.value = '2';
+      reviewPreference = true;
+      detailSelect.setAttribute('aria-describedby', photoHint.id);
+    } else if (detail !== 3 && qualityBeforePhoto !== null) {
+      quality.value = qualityBeforePhoto;
+      qualityBeforePhoto = null;
+      detailSelect.removeAttribute('aria-describedby');
+    }
+    photoHint.hidden = detail !== 3;
+    const level = +quality.value;
     review.disabled = detail === 0;
     review.checked = !review.disabled && reviewPreference;
     $('#reviewHint').textContent = t(review.disabled
-      ? 'Disponible con detalle Rico o Extremo.'
+      ? 'Disponible a partir del nivel de detalle Rico.'
       : 'El revisor busca huecos a la altura de los ojos.');
     const {minutes, tokens, phases} = estimate(sizeNo, level, detail, $('#inside').checked, review.checked);
     $$('[data-size]').forEach((b, i) => b.setAttribute('aria-pressed', sizeNo === i));
@@ -100,8 +119,10 @@ function estimate(size, level, detail, inside, closeReview = true) {
   cap.oninput = displayEstimate;
   $('#resetEstimate').onclick = () => {
     sizeNo = 1;
-    $('#quality').value = '1';
-    $('#detail').value = '1';
+    qualityBeforePhoto = null;
+    quality.value = '1';
+    detailSelect.value = '1';
+    detailSelect.removeAttribute('aria-describedby');
     $('#inside').checked = false;
     reviewPreference = true;
     cap.value = '';

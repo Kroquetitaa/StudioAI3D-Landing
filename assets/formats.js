@@ -6,7 +6,8 @@ const outputs=[
  ['OBJ','Cuboid','Intercambia geometría estática','Lleva una malla sin movimiento a otros programas de modelado para retocarla.'],
  ['STL','Shapes','Prepara una pieza para impresión 3D','Exporta el modelo estático o solo las ruinas. Comprueba la escala y la malla en tu laminador antes de imprimir.'],
  ['PNG','Image','Captura una imagen en 4K','Elige el encuadre del visor. Prueba la composición en modo rápido y usa el acabado realista para la imagen final.'],
- ['MP4','Film','Entrega una película o un vídeo de la obra','Elige formato de cine, horizontal, vertical o cuadrado. Graba el montaje final, la construcción con los cursores de los agentes o una simulación de demolición.']
+ ['MP4','Film','Entrega una película o un vídeo de la obra','Elige formato de cine, horizontal, vertical o cuadrado. Graba el montaje final, la construcción con los cursores de los agentes o una simulación de demolición.'],
+ ['EDL','Film','Edita en DaVinci Resolve','Importa cortes.edl para separar los planos. El paquete incluye imagen.mov en ProRes de 10 bits y, si hay audio, sonido.wav a 48 kHz y 24 bits.']
 ];
 
 function showFormat(i) {

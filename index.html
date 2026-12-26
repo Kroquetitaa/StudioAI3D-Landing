@@ -60,7 +60,9 @@
           "image": "https://studioai3d.com/assets/frames/studio-obra.webp",
           "screenshot": "https://studioai3d.com/assets/frames/studio-agentes.webp",
           "featureList": [
-            "Planos y construcción por agentes",
+            "Planos y láminas por pieza con diez perfiles de IA",
+            "Fotorrealismo con fotos de referencia",
+            "Acabados de color y exportación para DaVinci Resolve",
             "Recorrido en primera persona",
             "Exportación de escenas editables",
             "Guion gráfico, cámaras y sonido",
@@ -75,7 +77,7 @@
     <link rel="stylesheet" href="assets/styles.css?v=f0710c6a9e24">
     <link rel="stylesheet" href="assets/beta.css?v=0862cb9843a6">
     <link rel="stylesheet" href="assets/navigation.css?v=d4fb7aaf4993">
-    <script defer src="assets/translations.js?v=cef7720eae06"></script>
+    <script defer src="assets/translations.js?v=14ee5b1fe194"></script>
     <script defer src="assets/language.js?v=ff5c4425675a"></script>
     <script defer src="assets/downloads.js?v=2dca30aa5b55"></script>
     <script defer src="assets/waitlist.js?v=66826c457c07"></script>
@@ -89,13 +91,15 @@
     <script defer src="assets/hero.js?v=c79b50cc77db"></script>
     <script defer src="assets/lighthouse-game.js?v=433a6d882aed"></script>
     <script defer src="assets/director.js?v=ce1e88ee11d8"></script>
-    <script defer src="assets/showcase.js?v=ed9c51780900"></script>
+    <script defer src="assets/showcase.js?v=c58c664b63a4"></script>
     <script defer src="assets/physics.js?v=f070e26c8c7b"></script>
-    <script defer src="assets/estimator.js?v=035b3b193abd"></script>
-    <script defer src="assets/formats.js?v=ea033d06a028"></script>
+    <script defer src="assets/estimator.js?v=0bd24ef1b52a"></script>
+    <script defer src="assets/formats.js?v=2348178c5c9a"></script>
     <script defer src="assets/studio.js?v=6b665d3b21fe"></script>
     <script defer src="assets/navigation.js?v=d96b3aff7e37"></script>
     <link rel="stylesheet" href="assets/waitlist.css?v=f7cba47ff48c">
+    <link rel="stylesheet" href="assets/workbench.css?v=cadbc87bfc8a">
+    <script defer src="assets/workbench.js?v=38b3cf9bd62d"></script>
   </head>
   <body id="top">
     <a class="skip" href="#hero">Saltar al contenido</a>
@@ -143,13 +147,14 @@
           <div class="intro">
             <a class="heroRelease" href="#waitlist"><b>BETA</b><time datetime="2027-01-10">10 de enero de 2027</time><span>Avísame <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span></a>
             <h1>Crea un mundo.<br><em>Entra en él.</em></h1>
-            <p>Describe tu mundo o aporta un plano. Los agentes de StudioAI 3D lo construyen en Blender. Recórrelo en Unreal Engine 5 o rueda un tráiler con sonido.</p>
+            <p>Describe una escena o aporta fotos y planos. Dirige a diez especialistas de IA en Blender. Explora tu mundo en Unreal Engine 5 o rueda un tráiler con sonido.</p>
             <div class="actions">
               <button type="button" class="cta" data-beta aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Descargar beta</button>
               <button class="outline" type="button" data-tour><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg> Recorrer el faro</button>
             </div>
             <div id="movieLine">
               <button data-movie="5" aria-label="Ver el tráiler de El último tren, 23 segundos, con sonido"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></svg> Ver tráiler <small>0:23</small></button>
+              <i></i><a class="sheetLink" href="#blueprint"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4v16H4Zm9-3h4v-4M3 4v10M3 5h9M6 4v3M9 4v2"/></svg> Ver plano del faro</a>
               <i></i><span>Windows y macOS · 1.0.0 BETA</span>
             </div>
           </div>
@@ -181,7 +186,7 @@
       </section>
       <div class="facts">
         <div class="wrap">
-          <a href="#how"><b>9</b><span>Perfiles de IA</span></a>
+          <a href="#how"><b>10</b><span>Perfiles de IA</span></a>
           <a href="#projects"><b>172.100</b><span>Piezas en una villa</span></a>
           <a href="#physics"><b>8</b><span>Efectos de física</span></a>
           <a href="#formats"><b>4K</b><span>Resolución de foto</span></a>
@@ -269,17 +274,49 @@
         </div>
       </section>
 
+      <section id="blueprint" class="block" aria-labelledby="sheetTitle">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4v16H4Zm9-3h4v-4M3 4v10M3 5h9M6 4v3M9 4v2"/></svg> Delineante · Lámina interactiva</div>
+              <h2 id="sheetTitle">El faro, pieza a pieza.</h2>
+            </div>
+            <p>Antes de construir en Blender, el Delineante dibuja cada objeto a escala. Selecciona una pieza del faro para ver sus medidas. En la app puedes pedir cambios solo en esa lámina.</p>
+          </div>
+          <div class="sheetDesk">
+            <div class="sheetDrawing">
+              <div class="sheetModes" role="group" aria-label="Vista de la lámina">
+                <button type="button" aria-pressed="true" data-explode="0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16h12L16 9H8l-2 7ZM5 6l7-4 7 4Z"/></svg> Alzado</button>
+                <button type="button" aria-pressed="false" data-explode="1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5-9 5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></svg> Despiece</button>
+              </div>
+              <svg id="towerSheet" viewBox="0 0 520 600" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"></svg>
+              <span class="sheetNumber" aria-hidden="true">F–01</span>
+            </div>
+            <div class="sheetSide">
+              <div class="sheetHeading"><h3>Faro de Bruma</h3><span>Ejemplo ilustrativo</span></div>
+              <div id="partPick" role="group" aria-label="Piezas del faro"></div>
+              <dl class="sheetSpec" aria-live="polite" aria-atomic="true">
+                <div><dt>Altura</dt><dd id="partHeight"></dd></div>
+                <div><dt>Diámetro máx.</dt><dd id="partWidth"></dd></div>
+                <div><dt>Material</dt><dd id="partMaterial"></dd></div>
+              </dl>
+              <a class="textAction" href="#hero">Volver al faro en 3D <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="block" id="how">
         <div class="wrap">
           <div class="sectionHead">
             <div>
               <div class="eyebrow">Cómo funciona</div>
-              <h2>Nueve especialistas.<br>Una sola escena.</h2>
+              <h2>Diez especialistas.<br>Una sola escena.</h2>
             </div>
             <p>Elige Claude, ChatGPT o ambos. En la villa medieval, los agentes repartieron 172.100 piezas entre 47 zonas. Explora el trabajo de cada perfil.<a class="guideLink" href="ia-para-blender/index.html">IA para Blender</a></p>
           </div>
           <div class="teamLayout">
-            <div id="roles" role="group" aria-label="Explorar los nueve perfiles del equipo de IA"></div>
+            <div id="roles" role="group" aria-label="Explorar los diez perfiles del equipo de IA"></div>
             <div class="profile" id="profile">
               <div class="exampleImage">
                 <img loading="lazy" id="roleImage" alt="">
@@ -315,14 +352,26 @@
             <button data-project="2" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Taberna</button>
             <button data-project="0" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.2 12.27 20 6H4l1.8 6.27a1 1 0 0 0 .95.73h10.5a1 1 0 0 0 .96-.73Z"/><path d="M8 13v9"/><path d="M16 22v-9"/><path d="m9 6 1 7"/><path d="m15 6-1 7"/><path d="M12 6V2"/><path d="M13 2h-2"/></svg> Faro</button>
           </div>
-          <div class="cinema">
+          <div class="cinema" id="grading">
             <div class="cinemaMovie">
               <div id="projectFrame">
                 <img loading="lazy" id="projectImage" alt="">
-                <div class="topFilm"><span id="timeStamp"></span><span>Original · 1920 × 804</span></div>
+                <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs id="gradeFilters"></defs></svg>
+                <img id="gradeImage" alt="" loading="lazy" hidden>
+                <div class="topFilm"><span id="timeStamp"></span><span id="gradeName">Original · 1920 × 804</span></div>
+                <input type="range" min="0" max="100" value="50" id="gradeRange" aria-label="Porcentaje de imagen original" hidden>
+                <span id="gradeDivider" hidden aria-hidden="true"></span>
                 <button id="watchCase" data-movie="5"><span class="play"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span><span id="watchLabel"></span></button>
               </div>
               <div id="timeline" role="group" aria-label="Fotogramas seleccionados"></div>
+              <div class="gradeDesk">
+                <div class="gradeTitle">
+                  <h3>Color del fotograma</h3>
+                  <button type="button" id="compareGrade" aria-pressed="false" disabled><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></svg> Comparar</button>
+                </div>
+                <div id="gradePick" role="group" aria-label="Acabados de color"></div>
+                <p>Prueba el color sobre la imagen. El vídeo conserva su montaje original.</p>
+              </div>
             </div>
             <div class="bio" aria-live="polite">
               <div class="eyebrow" id="caseLabel"></div>
@@ -338,6 +387,7 @@
             <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><span><b>Mezcla el sonido</b> Combina 34 efectos con tus archivos. La distancia y las paredes cambian lo que oyes. Puedes rehacer la mezcla sin volver a rodar.</span></div>
           </div>
           <p class="audioNote"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z M16 9a5 5 0 0 1 0 6 M19 6a9 9 0 0 1 0 12"/></svg> Los tráileres incluyen el sonido original de cada escena.</p>
+          <p class="audioNote">En la app puedes ajustar color, grano y resplandor sin repetir el rodaje si conservas las tomas. Exporta el montaje a DaVinci Resolve para retocar cada plano.</p>
         </div>
       </section>
 
@@ -348,7 +398,7 @@
               <div class="eyebrow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01"/><path d="M17.32 5H6.68C4.37 5 3.2 6.69 2.8 9.18L1.56 16.8c-.42 2.7 2.3 3.71 3.85 2.03L8.1 16h7.8l2.69 2.83c1.55 1.68 4.27.67 3.85-2.03L21.2 9.18C20.8 6.69 19.63 5 17.32 5Z"/></svg> Videojuego</div>
               <h2 id="gameTitle">Al otro lado de la cámara.</h2>
             </div>
-            <p>Juega dentro del estudio o lleva la escena a un proyecto editable de Unreal Engine 5 en Windows. Repite la construcción, explora a pie y rueda con tus cámaras.<a class="guideLink" href="ia-para-unreal-engine/index.html">IA para Unreal Engine</a></p>
+            <p>Activa «Que tenga vida» y elige qué se mueve. Las puertas preparadas se abren al acercarte, tanto en el estudio como en Unreal Engine 5. En Windows puedes llevar la escena a un proyecto editable de Unreal.<a class="guideLink" href="ia-para-unreal-engine/index.html">IA para Unreal Engine</a></p>
           </div>
           <figure class="walkGallery">
             <div class="walkArt">
@@ -456,9 +506,11 @@
                     <option value="0">Sencillo</option>
                     <option value="1" selected>Rico</option>
                     <option value="2">Extremo</option>
+                    <option value="3">Fotorrealismo</option>
                   </select>
                 </label>
               </div>
+              <p id="photoEstimateHint" role="note" hidden>Este modo activa la calidad Máxima, el plano, las láminas y la revisión de cerca. En la app puedes añadir hasta 40 fotos desde distintos ángulos. Afinar el parecido puede requerir más tiempo y tokens.</p>
               <label class="switchLine">
                 <span>Incluir interiores<small>Muebles, escaleras e iluminación</small></span>
                 <input id="inside" type="checkbox" role="switch">
@@ -526,6 +578,7 @@
                 <button data-output="5">STL</button>
                 <button data-output="6">PNG</button>
                 <button data-output="7">MP4</button>
+                <button data-output="8">EDL</button>
               </div>
               <div id="outputCard" aria-live="polite"></div>
             </div>
@@ -597,7 +650,11 @@
             </details>
             <details>
               <summary>¿Puedo elegir quién hace cada parte? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
-              <p>Sí. Puedes asignar modelos a nueve puestos. El inventor crea herramientas y el especialista en personas define el reparto. En construcción, interiores y detalles también puedes repartir las tareas entre varios modelos.</p>
+              <p>Sí. Puedes asignar modelos a diez perfiles. El Arquitecto organiza la escena y el Delineante dibuja cada objeto. También puedes repartir la construcción, los interiores y los detalles entre varios modelos.</p>
+            </details>
+            <details>
+              <summary>¿Cómo usa la IA mis fotos de referencia?</summary>
+              <p>En Fotorrealismo puedes aportar hasta 40 fotos. El equipo elige hasta tres protagonistas y compara sus renders con las referencias en cinco aspectos. Evalúa silueta, proporciones, líneas, detalle y materiales durante un máximo de cinco rondas. Si quieres afinar el resultado, puedes pedir dos rondas más.</p>
             </details>
             <details>
               <summary>¿Qué tipos de escena funcionan mejor? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
