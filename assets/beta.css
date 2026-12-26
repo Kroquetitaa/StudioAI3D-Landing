@@ -1,0 +1,162 @@
+/* Aviso de lanzamiento en la portada y las guías. */
+html:has(#betaDialog[open]) { overflow: hidden }
+#betaDialog {
+  --beta-accent: #ff9055;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100vh - 26px);
+  max-height: calc(100dvh - 26px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  border-radius: 24px;
+  border: 1px solid #ffffff26;
+  padding: 18px 26px 26px;
+  font: 550 16px/1.6 Manrope, "Segoe UI", sans-serif;
+  color: #f7f7f9;
+  background: #17191f;
+  box-shadow: 0 30px 110px #000b, inset 0 1px #ffffff08;
+}
+#betaDialog::backdrop {
+  background: #06070bbf;
+  backdrop-filter: blur(9px);
+}
+#betaDialog::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 62%;
+  background: radial-gradient(ellipse 66% 90% at 50% 49%, #293955, transparent 82%);
+  pointer-events: none;
+}
+#betaDialog .beta-top, #betaDialog .beta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#betaDialog #betaTitle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: #fff;
+  font: 800 17px/1 Manrope, "Segoe UI", sans-serif;
+  letter-spacing: -.75px;
+}
+#betaDialog #betaTitle::before {
+  content: "";
+  height: 27px;
+  width: 27px;
+  background: url(studioai3d.svg) center/contain no-repeat;
+  margin-right: 3px;
+}
+#betaDialog #betaTitle span { color: var(--beta-accent) }
+#betaDialog svg {
+  height: 18px;
+  width: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  fill: none;
+}
+#betaDialog .beta-close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-right: -6px;
+  padding: 0;
+  background: #ffffff08;
+  border: 1px solid #ffffff16;
+  border-radius: 50%;
+  color: #d1d6df;
+}
+#betaDialog .beta-close:hover { background: #ffffff1a; color: white }
+#betaDialog .beta-illustration {
+  position: relative;
+  height: clamp(142px, 26vh, 194px);
+  margin: 0 -12px 12px;
+  background: url(frames/faro-3d.webp) center/contain no-repeat;
+  pointer-events: none;
+}
+#betaDialog .beta-illustration::before {
+  content: "";
+  position: absolute;
+  inset: -5% 0;
+  z-index: -1;
+  opacity: .7;
+  background: repeating-radial-gradient(circle at center, transparent 0 37px, #b5cdff27 38px, transparent 39px),
+    radial-gradient(#bddeff80 1px, transparent 1.2px) center/34px 34px;
+  mask-image: radial-gradient(ellipse closest-side, #000 45%, transparent 98%);
+}
+#betaDialog #betaMessage {
+  margin: 0 auto;
+  color: #c8cbd4;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -.2px;
+  text-wrap: balance;
+}
+#betaDialog strong { white-space: nowrap; color: #fafafa; font-weight: 750 }
+#betaDialog time {
+  display: block;
+  margin-top: 6px;
+  color: var(--beta-accent);
+  letter-spacing: -.05em;
+  font: 800 clamp(24px, 7.3vw, 35px)/1.2 Manrope, "Segoe UI", sans-serif;
+}
+#betaDialog .beta-actions { margin-top: 26px }
+#betaDialog .beta-actions > * {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  min-height: 46px;
+  gap: 6px;
+  border-radius: 11px;
+  font: 750 14px/1.2 Manrope, "Segoe UI", sans-serif;
+  border: 1px solid #ffffff30;
+  background: #ffffff04;
+  color: #f6f7fa;
+}
+#betaDialog .beta-actions button {
+  background: var(--beta-accent);
+  border-color: transparent;
+  color: #201008;
+}
+#betaDialog .beta-actions button:hover { background: #ffa978 }
+#betaDialog .beta-actions a:hover { background: #ffffff12 }
+#betaDialog :focus-visible { outline: 2px solid #ffc8a7; outline-offset: 3px }
+@media (max-width: 455px) {
+  #betaDialog { padding: 14px 18px 20px; border-radius: 20px }
+  #betaDialog .beta-illustration { height: min(165px, 22vh) }
+  #betaDialog #betaMessage { font-size: clamp(13px, 3.8vw, 15px) }
+  #betaDialog .beta-actions { gap: 9px; margin-top: 20px }
+  #betaDialog .beta-actions > * { font-size: 13px; gap: 3px }
+}
+@media (max-height: 495px) {
+  #betaDialog { padding-block: 12px 18px }
+  #betaDialog .beta-illustration { display: none }
+  #betaDialog #betaMessage { margin-top: 14px }
+  #betaDialog .beta-actions { margin-top: 16px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #betaDialog[open] { animation: beta-show .23s cubic-bezier(.15,.72,.24,1) }
+  #betaDialog[open]::backdrop { animation: beta-fade .2s ease-out }
+  @keyframes beta-show {
+    from { opacity: 0; transform: translateY(10px) scale(.98) }
+  }
+  @keyframes beta-fade {
+    from { opacity: 0 }
+  }
+}
+.beta-inline { color: #ff9a65; text-decoration: underline; text-underline-offset: .18em }
+.beta-inline:hover { color: white }

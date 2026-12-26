@@ -14,9 +14,7 @@ Sitio estático de [StudioAI 3D](https://studioai3d.com/). Abre el archivo index
 
 ## Descargas
 
-Los dos HTML de `downloads/` son demos de la interfaz del faro. El navegador usa `downloads/offline.js` para guardarlas cuando se abre la página desde el disco. Las funciones de creación del escritorio no se ejecutan desde la web.
-
-En `releases.js` se puede configurar una ruta de instalador para Windows en `win` y para macOS en `mac`. Debe ser una ruta dentro de `downloads/` o una dirección HTTPS. Deja en blanco cualquier plataforma sin versión publicada. Al configurar un instalador aparecerá un botón adicional junto a la descarga de la demo.
+La portada y las tres guías comparten el menú y el aviso de lanzamiento. Cada botón de descarga muestra la disponibilidad de la versión 1.0.0 BETA para Windows y macOS el 10 de enero de 2027. El aviso se mantiene hasta que se sustituyan los botones por enlaces a instaladores publicados. La opción «Ver interfaz» abre la demostración HTML de la plataforma correspondiente.
 
 ## Escena interactiva
 

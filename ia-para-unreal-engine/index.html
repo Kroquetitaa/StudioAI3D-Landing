@@ -18,6 +18,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/studioai3d.svg">
   <link rel="stylesheet" href="../assets/guides.css">
+  <link rel="stylesheet" href="../assets/beta.css">
+    <link rel="stylesheet" href="../assets/navigation.css">
+  <script defer src="../assets/downloads.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,16 +66,25 @@
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header>
+  <header class="siteMenu">
     <div class="wrap bar">
       <a class="brand" href="../index.html" aria-label="StudioAI 3D, inicio"><img src="../assets/studioai3d.svg" width="34" height="34" alt=""><span>StudioAI <em>3D</em></span></a>
-      <nav aria-label="Principal">
-        <a href="../index.html">Inicio</a>
-        <a href="../ia-para-blender/index.html">Blender</a>
-        <a href="../ia-para-unreal-engine/index.html" aria-current="page">Unreal Engine</a>
-        <a href="../ia-para-trailers/index.html">Tráileres</a>
-      </nav>
-      <a class="primary" href="../index.html#downloads"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 7 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Descargar demo</a>
+      <nav class="apps" aria-label="Guías de creación con IA">
+          <a href="../ia-para-blender/index.html">Blender</a>
+          <a href="../ia-para-unreal-engine/index.html" aria-current="page">Unreal Engine</a>
+          <a href="../ia-para-trailers/index.html">Tráileres</a>
+        </nav>
+        <nav id="links" aria-label="Secciones de la portada">
+          <a href="../index.html#studio">Estudio</a>
+          <a href="../index.html#how">Agentes</a>
+          <a href="../index.html#projects">Cine</a>
+          <a href="../index.html#game">Videojuego</a>
+          <a href="../index.html#physics">Física</a>
+          <a href="../index.html#performance">Consumo</a>
+          <a href="../index.html#formats">Formatos</a>
+          <a href="../index.html#faq">Preguntas</a>
+        </nav>
+      <button type="button" class="primary" data-beta aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 7 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Descargar beta</button>
     </div>
   </header>
   <main id="contenido">
@@ -143,11 +155,11 @@
       <div class="wrap">
         <div class="split">
           <div>
-            <p class="label">Demo para Windows y macOS</p>
+            <p class="label">Windows y macOS</p>
             <h2 id="prueba">Explora el estudio.</h2>
-            <p>Prueba el visor 3D y los controles en tu navegador. La demo HTML simula la interfaz. Para generar escenas y rodarlas se necesita la aplicación de escritorio en desarrollo.</p>
+            <p>La versión 1.0.0 BETA para Windows y macOS estará disponible el <time datetime="2027-01-10">10 de enero de 2027</time>. Ya puedes <a class="beta-inline" href="../index.html#downloads">ver la interfaz</a> en tu navegador.</p>
           </div>
-          <a class="primary" href="../index.html#downloads"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 7 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Descargar demo</a>
+          <button type="button" class="primary" data-beta aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 7 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Descargar beta</button>
         </div>
         <nav class="next-pages" aria-label="Otras guías">
           <a class="next" href="../ia-para-blender/index.html">IA para Blender<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>

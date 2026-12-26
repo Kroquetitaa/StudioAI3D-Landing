@@ -1,110 +1,68 @@
-// Descargas directas. Un instalador publicado se añade a la demo de su plataforma.
-const platformChoice = /Mac/.test(navigator.platform) ? 'mac' : 'win';
-const platforms = {
-  win: { name: 'Windows', extension: '.exe' },
-  mac: { name: 'macOS', extension: '.dmg' }
-};
+// Aviso compartido por la portada y las guías. El lanzamiento se habilita manualmente.
+(() => {
+  const scriptURL = document.currentScript.src;
+  const preferred = /Mac/.test(navigator.platform) ? 'mac' : 'win';
+  const previews = {
+    win: new URL('../downloads/StudioAI3D-Demo-Windows.html', scriptURL),
+    mac: new URL('../downloads/StudioAI3D-Demo-macOS.html', scriptURL)
+  };
 
-function installerURL(os) {
-  const value = window.StudioAI3DReleases?.[os]?.trim();
-  if (!value) return null;
-  try {
-    const url = new URL(value, document.baseURI);
-    if (/^https:\/\//i.test(value) && !url.username && !url.password) return url;
-    const directory = new URL('downloads/', document.baseURI);
-    if (url.href.startsWith(directory.href)) return url;
-  } catch {
-    // Conserva solamente la demo si se ha introducido una ruta incorrecta.
+  function highlight(platform) {
+    for (const card of document.querySelectorAll('.platform')) {
+      const selected = card.id === 'download-' + platform;
+      card.classList.toggle('preferred', selected);
+      const button = card.querySelector('[data-beta]');
+      button.classList.toggle('cta', selected);
+      button.classList.toggle('outline', !selected);
+    }
   }
-  return null;
-}
 
-function selectPlatform(os) {
-  for (const [key, { card, demoLink, installer }] of Object.entries(platforms)) {
-    const selected = key === os;
-    card.classList.toggle('preferred', selected);
-    demoLink.className = selected && !installer ? 'cta' : 'outline';
-    if (installer) installer.className = selected ? 'cta' : 'outline';
+  const dialog = document.createElement('dialog');
+  dialog.id = 'betaDialog';
+  dialog.setAttribute('aria-labelledby', 'betaTitle');
+  dialog.setAttribute('aria-describedby', 'betaMessage');
+  dialog.innerHTML = `
+    <div class="beta-top">
+      <h2 id="betaTitle">StudioAI <span>3D</span></h2>
+      <button type="button" class="beta-close" aria-label="Cerrar aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <div class="beta-illustration" aria-hidden="true"></div>
+    <p id="betaMessage">
+      La versión <strong>1.0.0 BETA</strong> para <strong>Windows y macOS</strong>
+      estará disponible el
+      <time datetime="2027-01-10">10 de enero de 2027</time>
+    </p>
+    <div class="beta-actions">
+      <a class="beta-preview">Ver interfaz
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+      </a>
+      <button type="button" autofocus>Entendido</button>
+    </div>`;
+  document.body.append(dialog);
+
+  const preview = dialog.querySelector('.beta-preview');
+  for (const button of dialog.querySelectorAll('button')) {
+    button.addEventListener('click', () => dialog.close());
   }
-}
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  preview.addEventListener('click', () => dialog.close());
 
-// En file://, algunos navegadores abren los HTML locales aunque el enlace
-// tenga el atributo download. Cargamos la copia portátil solo al solicitarla.
-let localDemo;
-async function saveLocalDemo(os, fileName) {
-  if (!localDemo) {
-    localDemo = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'downloads/offline.js';
-      script.onload = () => resolve(window.StudioAI3DDemo);
-      script.onerror = reject;
-      document.head.append(script);
+  highlight(preferred);
+  for (const button of document.querySelectorAll('[data-beta]')) {
+    button.setAttribute('aria-controls', dialog.id);
+    button.addEventListener('click', () => {
+      const platform = button.dataset.beta || preferred;
+      if (button.dataset.beta) highlight(platform);
+      preview.href = previews[platform].href;
+      preview.setAttribute('aria-label', 'Ver interfaz de ' + (platform === 'mac' ? 'macOS' : 'Windows'));
+      dialog.showModal();
     });
   }
-
-  const source = await localDemo;
-  const html = source
-    .replace("const fallbackOS='auto'", "const fallbackOS='" + os + "'")
-    .replace('data-os="win"', 'data-os="' + os + '"');
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
-  link.download = fileName;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-}
-
-function addPlatform(os) {
-  const platform = platforms[os];
-  const { name, extension } = platform;
-  const card = platform.card = document.getElementById('download-' + os);
-  const demoLink = platform.demoLink = $('[data-save]', card);
-  const status = $('#downloadStatus');
-  demoLink.addEventListener('click', async event => {
-    selectPlatform(os);
-    if (location.protocol === 'file:') {
-      event.preventDefault();
-      status.textContent = 'Preparando la demo de ' + name + '…';
-      try {
-        await saveLocalDemo(os, demoLink.download);
-      } catch {
-        localDemo = null;
-        status.textContent = 'No se ha podido guardar la demo. Usa «Ver interfaz» para abrirla.';
-        return;
-      }
-    }
-    status.textContent = 'Para explorar la demo de ' + name + ', abre el archivo HTML con tu navegador.';
-  });
-
-  const url = installerURL(os);
-  if (!url) return;
-  const installer = platform.installer = document.createElement('a');
-  installer.href = url.href;
-  installer.download = '';
-  installer.rel = 'noopener noreferrer';
-  installer.innerHTML = $('svg', demoLink).outerHTML + ' Descargar para ' + name;
-  installer.addEventListener('click', () => {
-    selectPlatform(os);
-    status.textContent = '';
-  });
-  $('small', card).textContent = 'Instalador ' + extension;
-  $('.row', card).before(installer);
-  $('#demoAvailability').hidden = true;
-}
-
-for (const os of Object.keys(platforms)) addPlatform(os);
-selectPlatform(platformChoice);
-
-for (const link of $$('[data-download]')) {
-  const os = link.dataset.download;
-  link.className = os === platformChoice ? 'cta' : 'outline';
-  link.addEventListener('click', event => {
-    selectPlatform(os);
-    $('#downloadStatus').textContent = '';
-    if (innerWidth <= 780) {
-      event.preventDefault();
-      platforms[os].card.scrollIntoView({ block: 'start' });
-    }
-  });
-}
+})();
