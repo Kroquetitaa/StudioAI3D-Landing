@@ -22,4 +22,10 @@ La portada simula el trabajo de tres agentes sobre el diorama. La cinemática de
 
 ## Publicación
 
-La rama develop contiene solo la web. El despliegue de Cloudflare Pages es directo y no tiene compilación. Publica el contenido de la raíz del sitio, excluyendo metadatos de Git y este README. Al modificar una dirección pública, revisa las etiquetas canónicas, los enlaces entre las tres guías y sitemap.xml. Los vídeos se cargan bajo demanda. Las descargas de Windows y macOS son demostraciones HTML de la interfaz.
+El flujo de GitHub Actions en .github/workflows/deploy.yml se ejecuta al subir cambios a develop. Valida la sintaxis de los scripts y prepara una carpeta de publicación con la portada, las guías, las demos, los recursos y los archivos de configuración de Pages. GitHub también permite iniciarlo manualmente en develop.
+
+Para publicar se usan los secretos de Actions CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN. El token necesita el permiso de edición de Cloudflare Pages en la cuenta del proyecto. Mientras falte alguno, solo se ejecutan las comprobaciones y aparece un aviso en el resumen del flujo. Nunca guardes los valores en este repositorio.
+
+Wrangler sube la carpeta al proyecto studioai3d. En este proyecto de carga directa, Cloudflare llama main al destino de producción. En GitHub la única rama de origen es develop. El último paso contrasta la portada de https://studioai3d.com con la del commit.
+
+Al cambiar una dirección pública, actualiza las URL canónicas, los enlaces entre guías y sitemap.xml. Si añades nuevos directorios en la raíz, inclúyelos en la lista de publicación del flujo.
