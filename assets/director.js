@@ -35,8 +35,10 @@
     });
     if (s.night !== (n===3)) {s.night = n===3; demo.change();}
     demo.render();
-    slate.textContent = '0'+(n+1)+' / 04   ·   '+label;
-    tc.textContent = clock(time)+' / 0:16';
+    const caption = '0'+(n+1)+' / 04   ·   '+window.studioText(label);
+    const counter = clock(time)+' / 0:16';
+    if (slate.textContent !== caption) slate.textContent = caption;
+    if (tc.textContent !== counter) tc.textContent = counter;
     range.value = time;
   }
   function tick(stamp) {

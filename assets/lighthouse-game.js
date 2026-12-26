@@ -81,7 +81,7 @@ window.playLighthouseGame = function playLighthouseGame() {
   }
   function status(){
     find('.lgCount b').textContent=count+' / 3';
-    find('.lgCount').setAttribute('aria-label',count+' de 3 cristales');
+    find('.lgCount').setAttribute('aria-label',count+' '+window.studioText('de 3 cristales'));
     dialog.querySelectorAll('.lgCount svg').forEach((el,i)=>el.classList.toggle('lgLit',i<count));
   }
   // Las mismas cotas del muelle, la escalera y la meseta de island.js.
@@ -124,7 +124,7 @@ window.playLighthouseGame = function playLighthouseGame() {
     count++;status();
     lastGrab=time;
     message.hidden=false;
-    message.textContent='Cristal recogido · '+count+' / 3';
+    message.textContent=window.studioText('Cristal recogido ·')+' '+count+' / 3';
     if(count!==3)return;
     done=true;release();setLamp(true);lampGlow.intensity=1.7;
     // Encuadre final desde el mar para ver el haz de la linterna.
@@ -164,7 +164,7 @@ window.playLighthouseGame = function playLighthouseGame() {
     const way = z>1.65&&target.z<1.65 ? [0,1.35] : [target.x,target.z];
     const bearing=Math.atan2(way[0]-x,z-way[1])+v.yaw;
     find('.lgGoal span').style.transform='rotate('+bearing+'rad)';
-    const instruction=way[1]===1.35?'Sube la escalera':target.name;
+    const instruction=window.studioText(way[1]===1.35?'Sube la escalera':target.name);
     if(find('.lgGoal b').textContent!==instruction)find('.lgGoal b').textContent=instruction;
   }
   function tick(now){

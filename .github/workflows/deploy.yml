@@ -32,15 +32,20 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
+      - name: Verificar la lista de espera con SQLite en memoria
+        run: |
+          node --check _worker.js
+          node --test tests/waitlist.test.mjs
+
       - name: Comprobar y aislar los archivos públicos
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/site"
-          git archive HEAD -- assets downloads ia-para-blender ia-para-unreal-engine ia-para-trailers 404.html index.html _headers releases.js robots.txt sitemap.xml |
+          git archive HEAD -- assets downloads ia-para-blender ia-para-unreal-engine ia-para-trailers 404.html index.html _headers _worker.js _routes.json releases.js robots.txt sitemap.xml |
             tar -x -C "$RUNNER_TEMP/site"
           cd "$RUNNER_TEMP/site"
-          for file in index.html ia-para-{blender,unreal-engine,trailers}/index.html assets/{navigation,beta}.css assets/downloads.js sitemap.xml; do
+          for file in index.html ia-para-{blender,unreal-engine,trailers}/index.html assets/{navigation,beta}.css assets/downloads.js _worker.js _routes.json sitemap.xml; do
             test -s "$file"
           done
           for script in assets/*.js; do node --check "$script"; done

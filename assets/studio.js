@@ -78,7 +78,8 @@
     stop=i;
     select(places,i);
     demo.visit(i);
-    canvas.setAttribute('aria-label',places[i].textContent+'. Arrastra o usa las flechas para mirar. A y D cambian el punto de vista. Inicio centra la vista.');
+    const help=window.studioText('Arrastra o usa las flechas para mirar. A y D cambian el punto de vista. Inicio centra la vista.');
+    canvas.setAttribute('aria-label',places[i].textContent.trim()+'. '+help);
     if(!motion)canvas.animate([{opacity:.58},{opacity:1}],{duration:290});
   }
   function setLight() {

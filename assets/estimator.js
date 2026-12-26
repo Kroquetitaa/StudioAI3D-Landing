@@ -24,7 +24,18 @@ function estimate(size, level, detail, inside, closeReview = true) {
   const $$ = sel => [...root.querySelectorAll(sel)];
   const review = $('#closeReview'), cap = $('#tokenCap'), gauge = $('#capGauge');
   let reviewPreference = review.checked;
-  const format = (n, digits) => n.toLocaleString('es-ES', {maximumFractionDigits: digits});
+  const lang = window.studioLang || 'es';
+  const t = key => window.studioText?.(key) ?? key;
+  const format = (n, digits) => n.toLocaleString(lang === 'es' ? 'es-ES' : lang, {maximumFractionDigits: digits});
+  const english = lang.startsWith('en');
+  // El orden y la puntuación de las frases compuestas dependen del idioma.
+  const copy = {
+    es: {for: 'Para', calculation: 'El cálculo usa', in: 'en', phases: 'fases', max: 'hasta', zero: '0 adicionales'},
+    en: {for: 'For', calculation: 'The estimate assumes', in: 'in', phases: 'phases', max: 'up to', zero: '0 extra'},
+    de: {for: 'Für', calculation: 'Die Schätzung berücksichtigt', in: 'in', phases: 'Phasen', max: 'bis zu', zero: '0 zusätzlich'},
+    fr: {for: 'Pour', calculation: 'Le calcul suppose', in: 'en', phases: 'phases', max: 'jusqu’à', zero: '0 de plus'}
+  }[english ? 'en' : lang];
+  const millions = n => format(n, n < 1 ? 2 : 1) + (lang === 'de' ? ' Mio.' : ' M');
 
   function updateCap(tokens) {
     // Mismo intervalo y unidad que app.millones. Se admiten la coma y el punto decimales.
@@ -36,7 +47,7 @@ function estimate(size, level, detail, inside, closeReview = true) {
     const message = $('#capMessage');
     if (!valid) {
       message.dataset.state = raw ? 'warn' : 'off';
-      message.textContent = raw ? 'Elige entre 0,05 y 1000 millones de tokens.' : 'Sin tope de tokens';
+      message.textContent = t(raw ? 'Elige entre 0,05 y 1000 millones de tokens.' : 'Sin tope de tokens');
       return;
     }
     const limit = Math.round(value * 1e6);
@@ -46,7 +57,8 @@ function estimate(size, level, detail, inside, closeReview = true) {
     const shown = tokens > limit ? Math.ceil(percent) : Math.floor(percent);
     gauge.firstElementChild.style.width = Math.min(100, percent) + '%';
     gauge.dataset.state = message.dataset.state = status;
-    message.textContent = label[status] + ' · ' + (shown ? format(shown, 0) : 'Menos del 1') + ' % del tope';
+    const amount = shown ? format(shown, 0) : t('Menos del 1');
+    message.textContent = t(label[status]) + ' · ' + amount + (english ? '' : ' ') + t('% del tope');
   }
 
   function displayEstimate() {
@@ -54,19 +66,25 @@ function estimate(size, level, detail, inside, closeReview = true) {
     const level = +$('#quality').value, detail = +$('#detail').value;
     review.disabled = detail === 0;
     review.checked = !review.disabled && reviewPreference;
-    $('#reviewHint').textContent = review.disabled
+    $('#reviewHint').textContent = t(review.disabled
       ? 'Disponible con detalle Rico o Extremo.'
-      : 'El revisor busca huecos a la altura de los ojos.';
+      : 'El revisor busca huecos a la altura de los ojos.');
     const {minutes, tokens, phases} = estimate(sizeNo, level, detail, $('#inside').checked, review.checked);
     $$('[data-size]').forEach((b, i) => b.setAttribute('aria-pressed', sizeNo === i));
-    $('#estTime').textContent = minutes < 90 ? Math.round(minutes / 5) * 5 + ' min' : format(minutes / 60, 1) + ' h';
-    $('#estTokens').textContent = format(tokens / 1e6, tokens < 1e6 ? 2 : 1) + ' M';
+    $('#estTime').textContent = minutes < 90 ? Math.round(minutes / 5) * 5 + ' min' : format(minutes / 60, 1) + (english ? ' hr' : ' h');
+    $('#estTokens').textContent = millions(tokens / 1e6);
     $('#workBars').innerHTML = Array.from({length: 28}, (_, i) =>
       '<i class="' + (i < zones ? 'lit' : '') + '"></i>').join('');
-    const phasesText = phases ? ' en ' + phases + ' fases' : '';
-    $('#estimateNotes').innerHTML = 'Para ' + example + ' se prevén <b>' + range +
-      ' zonas</b>. El cálculo usa ' + zones + ' zonas' + phasesText + ', hasta ' + max +
-      ' agentes en paralelo y ' + ['ninguna ronda de revisión general', 'una ronda de revisión general', 'dos rondas de revisión general'][level] + '.';
+    const phasesText = phases ? ' ' + copy.in + ' ' + phases + ' ' + copy.phases : '';
+    const reviewText = t(['ninguna ronda de revisión general', 'una ronda de revisión general', 'dos rondas de revisión general'][level]);
+    const highlight = document.createElement('b');
+    highlight.textContent = range + ' ' + t('zonas');
+    $('#estimateNotes').replaceChildren(
+      copy.for + ' ' + t(example) + (english || lang === 'fr' ? ', ' : ' ') + t('se prevén') + ' ',
+      highlight,
+      '. ' + copy.calculation + ' ' + zones + ' ' + t('zonas') + phasesText +
+      ', ' + copy.max + ' ' + max + ' ' + t('agentes en paralelo y') + ' ' + reviewText + '.'
+    );
     updateCap(tokens);
   }
 
@@ -97,10 +115,35 @@ function estimate(size, level, detail, inside, closeReview = true) {
    [['Calidad de rotura','Casa','Castillo'],[['Baja · ≈ 600 fragmentos','30 s','2 min'],['Media · ≈ 2.200 fragmentos','1–2 min','5 min'],['Alta · ≈ 5.500 fragmentos','3 min','10 min']],'Tiempos orientativos del cálculo de la rotura. El análisis inicial de un edificio consume unos 12.000 tokens. La simulación se calcula en Blender.']
   ];
 
+  function benchCell(value) {
+    if (value === '0 adicionales') return copy.zero;
+    if (/^\d+(,\d+)? M$/.test(value)) return millions(parseFloat(value.replace(',', '.')));
+    if (english && /^(≈ )?[\d–]+( h \d+)? (s|min)$/.test(value)) return value.replace(/ h /, ' hr ').replace(/ s$/, ' sec');
+    return t(value);
+  }
   function bench(i) {
     const [headers, rows, foot] = benches[i];
     $$('[data-bench]').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    $('#benchTable').innerHTML = '<table><thead><tr>' + headers.map(t => '<th scope="col">' + t + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table><p>' + foot + '</p>';
+    const table = document.createElement('table');
+    const header = table.createTHead().insertRow();
+    for (const value of headers) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = t(value);
+      header.append(th);
+    }
+    const body = table.createTBody();
+    for (const [label, time, cost] of rows) {
+      const tr = body.insertRow(), th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = t(label);
+      tr.append(th);
+      tr.insertCell().textContent = benchCell(time);
+      tr.insertCell().textContent = benchCell(cost);
+    }
+    const note = document.createElement('p');
+    note.textContent = t(foot);
+    $('#benchTable').replaceChildren(table, note);
   }
   $$('[data-bench]').forEach((b, i) => b.onclick = () => bench(i));
   bench(0);

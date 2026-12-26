@@ -75,8 +75,8 @@ scrub.oninput = () => {
 speed.onclick = () => {
   slow = slow === 1 ? .5 : slow === .5 ? .25 : 1;
   clip.playbackRate = slow;
-  speed.textContent = slow.toLocaleString('es') + '×';
-  speed.setAttribute('aria-label', 'Velocidad ' + speed.textContent + '. Cambiar velocidad');
+  speed.textContent = slow.toLocaleString(window.studioLang) + '×';
+  speed.setAttribute('aria-label', window.studioText('Velocidad') + ' ' + speed.textContent + '. ' + window.studioText('Cambiar velocidad'));
 };
 $('#expandImpact').onclick = async () => {
   if (document.fullscreenElement) {

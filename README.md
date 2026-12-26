@@ -1,6 +1,6 @@
 # StudioAI 3D · Landing de producto
 
-Sitio estático de [StudioAI 3D](https://studioai3d.com/). Abre el archivo index.html o sirve esta carpeta por HTTP. La web y las demos funcionan sin conexión a la aplicación. La generación de escenas requiere el software de escritorio.
+Sitio de [StudioAI 3D](https://studioai3d.com/). Abre el archivo index.html o sirve esta carpeta por HTTP. La web y las demos funcionan sin conexión a la aplicación. La generación de escenas requiere el software de escritorio.
 
 ## Contenido
 
@@ -15,6 +15,20 @@ Sitio estático de [StudioAI 3D](https://studioai3d.com/). Abre el archivo index
 ## Descargas
 
 La portada y las tres guías comparten el menú y el aviso de lanzamiento. Cada botón de descarga muestra la disponibilidad de la versión 1.0.0 BETA para Windows y macOS el 10 de enero de 2027. El aviso se mantiene hasta que se sustituyan los botones por enlaces a instaladores publicados. La opción «Ver interfaz» abre la demostración HTML de la plataforma correspondiente.
+
+## Idiomas
+
+La portada y las guías comparten el selector de `assets/language.js`. La URL acepta `?lang=es`, `?lang=en-GB`, `?lang=en-US`, `?lang=de` y `?lang=fr`. La preferencia queda guardada en el navegador. La demo de escritorio y el contenido de los vídeos y capturas conservan su idioma original.
+
+Al editar un texto, actualiza su clave española en `assets/translations.js` y las cuatro traducciones en el orden indicado en la primera línea. Para texto generado con cifras o variables usa `window.studioText()` en cada fragmento y `window.studioLang` para el formato. Comprueba en pantalla las dos variantes de inglés, las guías, el aviso y el formulario.
+
+## Lista de espera
+
+En Cloudflare Pages, abre el proyecto `studioai3d` y comprueba en **Settings → Bindings** que producción tenga una base D1 vinculada con el nombre `WAITLIST`. Si cambias el vínculo, vuelve a desplegar. La primera petición válida crea las tablas que falten. Para probar en local, usa Node.js 24 y ejecuta `node --test tests/waitlist.test.mjs`. Las pruebas usan SQLite en memoria y direcciones ficticias.
+
+`_routes.json` limita la ejecución de `_worker.js` a `/api/waitlist`. El formulario envía por POST el correo, idioma y consentimiento para la newsletter. Las bajas y los cambios de preferencias requieren la clave original. D1 guarda su hash. Las respuestas públicas no revelan si el correo ya estaba registrado.
+
+Para consultar los totales sin mostrar direcciones, ejecuta en la consola de D1 `SELECT locale, COUNT(*) AS altas, SUM(newsletter) AS newsletter FROM waitlist GROUP BY locale;`. La lista registra las altas. El envío del aviso de lanzamiento se gestiona por separado. Para la newsletter usa únicamente filas con `newsletter = 1`. No incluyas exportaciones de D1 en el repositorio ni en la carpeta pública.
 
 ## Escena interactiva
 

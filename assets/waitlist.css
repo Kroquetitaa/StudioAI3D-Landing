@@ -1,0 +1,155 @@
+/* Fecha visible desde el primer fotograma y acceso directo al formulario. */
+.heroRelease {
+  display: inline-flex;
+  align-items: center;
+  gap: .44em;
+  color: #ff9a61;
+  font-size: clamp(22px,2.1vw,36px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.heroRelease b {
+  font: 800 .53em/1 Manrope, sans-serif;
+  letter-spacing: .075em;
+  color: #231406;
+  background: #ff9456;
+  padding: .43em .61em;
+  border-radius: 6px;
+}
+.heroRelease span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0 5px 1.1em;
+  margin-left: .3em;
+  border-left: 1px solid #ffffff36;
+  color: #f0f1f5;
+  font-size: clamp(12px,.95vw,15px);
+  letter-spacing: -.01em;
+}
+.heroRelease svg, #waitlist svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  flex: none;
+}
+.heroRelease svg { width: 1.1em; color: #ff9a61 }
+.heroRelease:hover span { color: #ff9a61 }
+#waitlist {
+  display: grid;
+  grid-template-columns: .95fr 1.12fr;
+  align-items: center;
+  gap: clamp(34px,6vw,112px);
+  background: radial-gradient(ellipse 52% 180% at 0% 50%, #63341742, transparent),
+    radial-gradient(ellipse 42% 200% at 100% 100%, #30497538, transparent), #17191f;
+  border: 1px solid #ffffff1c;
+  box-shadow: inset 0 1px #ffffff08;
+  border-radius: 23px;
+  margin-top: clamp(38px,5vw,82px);
+  padding: clamp(32px,3.8vw,68px);
+}
+#waitlist [hidden] { display: none }
+#waitlist .signupLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  color: #ff9a61;
+  letter-spacing: .11em;
+  font: 700 12px/1.5 var(--mono);
+}
+#signupTitle {
+  font-size: clamp(32px,3.15vw,56px);
+  margin: 15px 0 12px;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+#waitlist p {
+  color: #c5c6cf;
+  max-width: 27em;
+  font-size: clamp(15px,1.15vw,19px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+#signupForm { min-width: 0; position: relative }
+.signupRow { display: flex; gap: 10px }
+.signupRow input {
+  flex: 1;
+  width: 100%;
+  border-radius: 10px;
+  height: 53px;
+  border: 1px solid #ffffff31;
+  font-size: 16px;
+  padding: 0 17px;
+  background: #0e1016;
+  color: white;
+}
+.signupRow input::placeholder { color: #9da2ae }
+.signupRow .cta { padding-inline: 21px; font-size: 15px }
+#waitlist :focus-visible, .heroRelease:focus-visible { outline: 2px solid #ffa16f; outline-offset: 3px }
+.signupCheck {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0 12px;
+  font-size: 14px;
+  color: #e2e4eb;
+  cursor: pointer;
+  line-height: 1.55;
+}
+.signupCheck input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 2px 0 0;
+  cursor: pointer;
+}
+#signupPrivacy { color: #aeb3c0; font-size: 12.5px; line-height: 1.6 }
+#signupPrivacy a, #leaveList {
+  color: #edeff5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #ffffff60;
+}
+#signupPrivacy a:hover, #leaveList:hover { color: #ff9a61 }
+.signupResult { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 18px }
+#leaveList { font-size: 13px; min-height: 40px }
+#signupStatus:not(:empty) { margin-top: 15px; color: #ffad90; font-size: 14px; font-weight: 700 }
+#signupStatus[data-success=true] { color: #79e1ba }
+.signupTrap { position: absolute; clip-path: inset(100%); pointer-events: none; width: 1px; height: 1px }
+@media(min-width:781px) and (max-width:1070px) {
+  .heroRelease { font-size: 2.45vw }
+  .heroRelease span { padding-left: 8px; margin: 0 }
+  .intro .actions button { padding: 0 12px; font-size: 13px; gap: 7px }
+  :is(:lang(de), :lang(fr)) .intro .actions button svg { display: none }
+}
+@media(max-width:900px) {
+  #waitlist { grid-template-columns: minmax(0,1fr); gap: 22px; max-width: 630px }
+}
+@media(max-width:780px) {
+  .heroRelease { font-size: clamp(19px,5.25vw,28px) }
+  .heroRelease span { padding-left: .78em }
+}
+@media(max-width:530px) {
+  #waitlist { padding: 25px 20px; border-radius: 17px }
+  #signupTitle { margin: 12px 0 9px }
+  #waitlist .signupRow { flex-direction: column }
+  #waitlist .signupRow input { flex: auto; height: 48px }
+  #waitlist .signupRow .cta { min-height: 46px }
+  .signupCheck { font-size: 13px }
+  .heroRelease span { font-size: 11px; gap: 2px; padding-left: .55em; margin: 0 }
+  .intro .actions button { padding: 0 10px; font-size: 13px; gap: 5px }
+  :is(:lang(de), :lang(fr)) .intro .actions button svg { display: none }
+}
+@media(max-width:390px) {
+  .heroRelease { font-size: 5.3vw; gap: .35em }
+  .heroRelease span { font-size: 10.5px }
+  .intro .actions button { font-size: 12px; padding: 0 8px }
+  .intro .actions button svg { display: none }
+}

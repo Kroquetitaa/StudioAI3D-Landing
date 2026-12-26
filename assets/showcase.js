@@ -57,7 +57,7 @@ function chooseFrame(j) {
     img = $('#projectImage');
   img.src = stills[projects[projectIndex].media ?? projectIndex][j];
   img.alt = f[3];
-  $('#timeStamp').textContent = 'PLANO ' + f[0] + '   /   ' + f[1];
+  $('#timeStamp').textContent = window.studioText('PLANO') + ' ' + f[0] + '   /   ' + f[1];
   $('#frameDetails').innerHTML = '<b>' + icon('Camera') + ' ' + f[2] + '</b><p>' + f[3] + '</p>';
   $$('[data-shot]').forEach((b, k) => b.setAttribute('aria-pressed', k === j));
 }
@@ -66,14 +66,19 @@ function chooseFilm(i) {
   projectIndex = i;
   let p = projects[i];
   $$('[data-project]').forEach(el => el.setAttribute('aria-pressed', +el.dataset.project === i));
-  $('#caseLabel').textContent = p.type + ' · ' + p.time;
+  $('#caseLabel').textContent = window.studioText(p.type) + ' · ' + p.time;
   $('#caseTitle').textContent = p.title;
   $('#caseDescription').textContent = p.desc;
-  $('#caseMetrics').innerHTML = [[p.pieces, 'Piezas'], [p.zones, 'Zonas'], [p.shots, 'Planos'], [p.tokens, 'Tokens de IA']].map(([n, t]) => '<div><dt>' + t + '</dt><dd>' + n + '</dd></div>').join('');
+  const quantity = n => Number(String(n).replaceAll('.', '')).toLocaleString(window.studioLang);
+  $('#caseMetrics').innerHTML = [[p.pieces, 'Piezas'], [p.zones, 'Zonas'], [p.shots, 'Planos'], [p.tokens, 'Tokens de IA']].map(([n, t]) => '<div><dt>' + t + '</dt><dd>' + quantity(n) + '</dd></div>').join('');
   $('#watchCase').dataset.movie = p.media ?? i;
-  $('#watchLabel').textContent = 'Ver ' + p.type.toLowerCase() + ' completo';
-  $('#timeline').innerHTML = p.frames.map((f, j) => '<button data-shot="' + j + '" aria-label="Ver plano ' + f[0] + '. ' + f[2] + '"><img alt="" src="' + stills[p.media ?? i][j] + '"><span>' + f[2] + '</span></button>').join('');
-  $$('[data-shot]').forEach((b, k) => b.onclick = () => chooseFrame(k));
+  $('#watchLabel').textContent = p.type === 'Corto' ? 'Ver corto completo' : 'Ver tráiler completo';
+  $('#timeline').innerHTML = p.frames.map((f, j) => '<button data-shot="' + j + '"><img alt="" src="' + stills[p.media ?? i][j] + '"><span>' + f[2] + '</span></button>').join('');
+  $$('[data-shot]').forEach((b, k) => {
+    const [number, , name] = p.frames[k];
+    b.setAttribute('aria-label', window.studioText('Ver plano {n}').replace('{n}', number) + '. ' + window.studioText(name));
+    b.onclick = () => chooseFrame(k);
+  });
   chooseFrame(p.initialShot ?? 0);
 }
 $$('[data-project]').forEach(b => b.onclick = () => chooseFilm(+b.dataset.project));

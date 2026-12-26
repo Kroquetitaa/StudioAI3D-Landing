@@ -34,6 +34,7 @@
       estará disponible el
       <time datetime="2027-01-10">10 de enero de 2027</time>
     </p>
+    <a class="beta-signup">Apúntate a la beta <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     <div class="beta-actions">
       <a class="beta-preview">Ver interfaz
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
@@ -41,6 +42,14 @@
       <button type="button" autofocus>Entendido</button>
     </div>`;
   document.body.append(dialog);
+
+  const signup = dialog.querySelector('.beta-signup');
+  const form = document.getElementById('waitlist');
+  signup.href = form ? '#waitlist' : '../index.html#waitlist';
+  signup.addEventListener('click', () => {
+    dialog.close();
+    form?.querySelector('input[type=email]').focus({ preventScroll: true });
+  });
 
   const preview = dialog.querySelector('.beta-preview');
   for (const button of dialog.querySelectorAll('button')) {
@@ -61,7 +70,7 @@
       const platform = button.dataset.beta || preferred;
       if (button.dataset.beta) highlight(platform);
       preview.href = previews[platform].href;
-      preview.setAttribute('aria-label', 'Ver interfaz de ' + (platform === 'mac' ? 'macOS' : 'Windows'));
+      preview.setAttribute('aria-label', window.studioText('Ver interfaz') + ' · ' + (platform === 'mac' ? 'macOS' : 'Windows'));
       dialog.showModal();
     });
   }

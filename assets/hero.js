@@ -40,7 +40,7 @@ function showTask(index) {
   if (step === index) return;
   step = index;
   const row = tasks[index];
-  statusMessage(row ? 'Simulación · ' + row[1] : 'Faro terminado · Elige cómo darle vida');
+  statusMessage(row ? window.studioText('Simulación ·') + ' ' + window.studioText(row[1]) : 'Faro terminado · Elige cómo darle vida');
   workers.forEach((element,i) => {
     const subtitle = $('small',element) || document.createElement('small');
     if (!row) return subtitle.remove();
@@ -56,7 +56,9 @@ function progress(now) {
     showTask(tasks.findLastIndex(([from]) => s.progress >= from));
     demo.change();
     build.style.setProperty('--at', s.progress*100+'%');
-    $('b',build).textContent = Math.floor(s.progress*100)+'%';
+    const percent = Math.floor(s.progress*100)+'%';
+    const number = $('b',build);
+    if (number.textContent !== percent) number.textContent = percent;
   }
   last = now;
   if (s.progress >= 1) return stopBuild();

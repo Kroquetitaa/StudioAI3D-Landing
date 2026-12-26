@@ -63,7 +63,7 @@ header.siteMenu nav.apps a { color: #f7f7fa; font-weight: 740 }
 header.siteMenu nav a:is(:hover,:focus-visible,[aria-current]),
 header.siteMenu #links a:is(:hover,:focus-visible,[aria-current]) { color: var(--orange) }
 .siteMenu nav a:focus-visible { outline: 2px solid #ffab7b; outline-offset: -2px; border-radius: 6px }
-@media(max-width:1290px) {
+@media(max-width:1380px) {
   html:root { scroll-padding-top: 116px }
   .siteMenu .wrap {
     width: min(92%,1060px);
@@ -104,4 +104,77 @@ header.siteMenu #links a:is(:hover,:focus-visible,[aria-current]) { color: var(-
   .siteMenu .wrap { width: 96% }
   header.siteMenu .brand { font-size: 14px }
   header.siteMenu [data-beta] { font-size: 11px; padding-inline: 10px }
+}
+
+/* Selector nativo con los dos dialectos de inglés siempre identificables. */
+.siteMenu .topTools {
+  grid-area: beta;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(8px, .8vw, 15px);
+}
+.localePicker:not([hidden]) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font: 750 12px Manrope, "Segoe UI", sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  gap: 6px;
+  padding-inline: 5px;
+  border-radius: 6px;
+  color: #d3d8e1;
+}
+.localePicker svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+}
+.localePicker svg:last-of-type { width: 11px }
+.localePicker:hover { color: #ff995e }
+.localePicker:focus-within { outline: 2px solid #ffab7b }
+.localePicker select {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font: 500 16px system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media(min-width:1381px) and (max-width:1550px) {
+  .siteMenu .apps, header.siteMenu #links { gap: 1.02vw }
+  header.siteMenu #links { padding-left: 1.35vw }
+  .siteMenu .wrap { column-gap: 1.15vw }
+}
+@media(max-width:960px) {
+  header.siteMenu .apps { gap: 2.3vw }
+  .siteMenu .wrap { width: 95% }
+  header.siteMenu nav.apps a { font-size: 13px }
+  header.siteMenu [data-beta] { font-size: 12px; min-height: 36px; padding: 8px 12px }
+  header.siteMenu [data-beta] svg { display: none }
+}
+@media(max-width:780px) {
+  .siteMenu .wrap { width: min(94%,654px) }
+  header.siteMenu .apps { gap: 0 }
+}
+@media(max-width:480px) {
+  .localePicker:not([hidden]) { gap: 4px; padding: 0 2px; font-size: 11px }
+  header.siteMenu .topTools { gap: 7px }
+  header.siteMenu [data-beta] { padding-inline: 10px; font-size: 11.5px }
+  header.siteMenu nav.apps a { font-size: clamp(11.5px,3.35vw,13px) }
+  header.siteMenu nav#links a { font-size: clamp(10.5px,2.95vw,12.5px) }
+}
+@media(max-width:370px) {
+  header.siteMenu .brand { font-size: 14px; gap: 4px }
+  header.siteMenu .brand img { width: 24px; height: 24px }
+  .localePicker svg:first-child { display: none }
+  header.siteMenu [data-beta] { font-size: 11px; padding-inline: 9px }
 }

@@ -160,3 +160,19 @@ html:has(#betaDialog[open]) { overflow: hidden }
 }
 .beta-inline { color: #ff9a65; text-decoration: underline; text-underline-offset: .18em }
 .beta-inline:hover { color: white }
+
+#betaDialog .beta-signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  width: fit-content;
+  margin: 6px auto 0;
+  font-size: 15px;
+  font-weight: 750;
+  color: #f9f9ff;
+}
+#betaDialog .beta-signup svg { color: var(--beta-accent) }
+#betaDialog .beta-signup:hover { color: var(--beta-accent) }
+#betaDialog .beta-signup + .beta-actions { margin-top: 15px }
