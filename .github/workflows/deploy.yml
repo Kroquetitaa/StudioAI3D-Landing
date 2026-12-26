@@ -44,6 +44,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site"
           git archive HEAD -- assets downloads ia-para-blender ia-para-unreal-engine ia-para-trailers 404.html index.html _headers _worker.js _routes.json releases.js robots.txt sitemap.xml |
             tar -x -C "$RUNNER_TEMP/site"
+          node tools/version-assets.mjs "$RUNNER_TEMP/site"
           cd "$RUNNER_TEMP/site"
           for file in index.html ia-para-{blender,unreal-engine,trailers}/index.html assets/{navigation,beta}.css assets/downloads.js _worker.js _routes.json sitemap.xml; do
             test -s "$file"
@@ -76,6 +77,11 @@ jobs:
           set -euo pipefail
           : "${CLOUDFLARE_API_TOKEN:?Falta el secreto de Cloudflare Pages}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Falta el identificador de cuenta}"
+          # Cloudflare transforma los enlaces mailto. Identifica el HTML de esta
+          # ejecución sin desactivar la protección de las direcciones de correo.
+          marker="<meta name=\"studio-build\" content=\"$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT\">"
+          sed -i "s|<head>|<head>$marker|" index.html
+          grep -Fq "$marker" index.html
           # El proyecto de carga directa existente llama main a su entorno público.
           "$RUNNER_TEMP/cli/node_modules/.bin/wrangler" pages deploy . \
             --project-name=studioai3d --branch=main --commit-hash="$GITHUB_SHA"
@@ -86,12 +92,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          marker="<meta name=\"studio-build\" content=\"$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT\">"
           for attempt in {1..12}; do
-            if curl -fsSL --max-time 12 "https://studioai3d.com/?build=$GITHUB_SHA" | cmp -s - index.html; then
+            if curl -fsSL --max-time 12 "https://studioai3d.com/?build=$GITHUB_SHA" -o "$RUNNER_TEMP/published.html" &&
+               grep -Fq "$marker" "$RUNNER_TEMP/published.html" &&
+               [[ "$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}' https://studioai3d.com/api/waitlist)" == 405 ]]; then
               echo "Publicado en https://studioai3d.com/"
               exit 0
             fi
             sleep 5
           done
-          echo "::error::La portada pública aún no coincide con esta revisión."
+          echo "::error::La portada no coincide con esta revisión o la ruta de altas no está disponible."
           exit 1
