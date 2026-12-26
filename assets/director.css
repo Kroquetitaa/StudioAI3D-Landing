@@ -1,0 +1,64 @@
+/* Portada. El visor comparte la misma escena con el rodaje y la partida. */
+.visual #world{bottom:83px}
+.visual .demoControls{bottom:20px;gap:8px;align-items:center;flex-direction:column}
+#phase{font:550 11px/1.35 var(--mono);letter-spacing:.04em;color:#c5cee0;text-shadow:0 2px 6px #000}
+#phase:before{display:inline-block;content:"";width:6px;height:6px;border-radius:50%;background:#75e2ba;margin-right:8px;vertical-align:1px}
+.assembling #phase:before{background:var(--orange);box-shadow:0 0 12px var(--orange)}
+.modeRail{display:flex;gap:3px;padding:4px;background:#13161de8;border:1px solid #ffffff25;border-radius:16px;box-shadow:0 6px 20px #0003;backdrop-filter:blur(12px)}
+.modeRail button,.modeRail #build{width:auto;height:39px;border:0;color:#e4e6ec;border-radius:11px;padding:0 14px;gap:8px;background:transparent;font:700 13px/1 Manrope}
+.modeRail #build{min-width:115px;color:#ff995f;background:#ff884817}
+.modeRail .ic{width:17px;height:17px}
+.assembling .modeRail #build{background:linear-gradient(to right,#ff884837 var(--at),#ff88480a var(--at));font-variant-numeric:tabular-nums}
+.modeRail button:hover,.modeRail #build:hover{background:#ffffff15;color:#fff}
+.sceneTools{position:absolute;display:flex;left:calc(100% + 10px);bottom:6px;gap:6px}
+.visual .tag span small{display:block;letter-spacing:0;font:600 10px/1.45 Manrope;opacity:.85}
+.assembling .tag:before{content:"";position:absolute;top:-3px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 0 18px var(--c)}
+#scrub{min-width:15px}
+#take{width:min(96vw,1280px,calc((96dvh - 118px)*2.12))}
+#rushes{position:relative;aspect-ratio:2.12;background:#080b12}
+#rushes #world{inset:0;background:linear-gradient(#598fe0,#c6e7f0 54%,#92bde7);pointer-events:none}
+#rushes #world.night{background:linear-gradient(#060c22,#1f406e 56%,#506987)}
+#rushes .tag{display:none}
+#slate{position:absolute;bottom:15px;left:18px;background:#090c15bd;padding:7px 12px;border-radius:8px;font:500 12px/1.4 var(--mono);z-index:2;backdrop-filter:blur(10px)}
+#take .modalBar b{display:flex;gap:9px;align-items:center}
+#take .modalBar b .ic{color:var(--orange);width:18px}
+#take .transport button{gap:7px}
+#take input{flex:1;accent-color:var(--orange);min-width:20px;cursor:pointer}
+#take output{font:500 12px/1.3 var(--mono)}
+#take .transport #actualFilm{color:var(--orange);font-weight:750}
+@media(min-width:781px) and (max-width:1180px){
+  .modeRail button,.modeRail #build{padding:0 10px;font-size:12px;min-width:0}
+  .sceneTools{position:static}
+  .visual #world{bottom:106px}
+  .visual .demoControls{bottom:10px}
+  .visual .tag span small{font-size:9px}
+}
+@media(max-width:780px){
+  .visual{height:min(120vw,600px);min-height:410px}
+  .visual .demoControls{bottom:4px;gap:7px}
+  .visual #world{bottom:88px}
+  .modeRail button,.modeRail #build{font-size:clamp(10px,2.95vw,13px);padding:0 clamp(6px,2.25vw,12px);min-width:0;gap:5px;height:36px}
+  .sceneTools{position:static}
+  .visual .tag span small{font-size:8px}
+  .visual .tag span{padding:3px 6px}
+  #phase{font-size:10px}
+  #take .transport{gap:7px;flex-wrap:wrap}
+  #take .transport #actualFilm{flex-basis:100%}
+  #slate{bottom:9px;left:10px;font-size:10px}
+  #take .modalBar b span{display:none}
+  #rushes{aspect-ratio:1.55}
+}
+@media(max-width:390px){
+  .modeRail .ic{width:13px;height:13px}
+  #phase{letter-spacing:0}
+}
+@media(max-width:350px){
+  .modeRail button,.modeRail #build{padding-inline:6px}
+  .transport{gap:6px;padding:8px}
+}
+
+.sectionHead p .guideLink{display:flex;align-items:center;width:fit-content;padding-top:12px;gap:8px;font-size:14px;color:var(--accent);font-weight:730}
+.guideLink:after{content:"→";font-size:1.18em;transition:transform .18s}
+.guideLink:hover:after{transform:translateX(4px)}
+.guideLink:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:780px){.sectionHead p .guideLink{padding-top:8px;font-size:13px}}

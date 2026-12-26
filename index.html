@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IA para Blender, Unreal Engine y tráileres | StudioAI 3D</title>
+    <meta name="description" content="Crea escenas en Blender con agentes de IA, recórrelas en Unreal Engine 5 y monta tráileres 3D con sonido. Prueba la demo interactiva de StudioAI 3D.">
+    <link rel="icon" href="assets/studioai3d.svg">
+    <link rel="canonical" href="https://studioai3d.com/">
+    <meta property="og:title" content="IA para Blender, Unreal Engine y tráileres | StudioAI 3D">
+    <meta property="og:description" content="Mira cómo los agentes construyen un faro, rueda una cinemática y entra en el juego.">
+    <meta property="og:image" content="https://studioai3d.com/assets/frames/faro-3d.webp">
+    <meta property="og:url" content="https://studioai3d.com/">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="StudioAI 3D">
+    <meta property="og:image:alt" content="Faro de Bruma, diorama interactivo de StudioAI 3D">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://studioai3d.com/#website",
+          "url": "https://studioai3d.com/",
+          "name": "StudioAI 3D",
+          "inLanguage": "es"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://studioai3d.com/#page",
+          "url": "https://studioai3d.com/",
+          "name": "IA para Blender, Unreal Engine y tráileres | StudioAI 3D",
+          "description": "Crea escenas en Blender con agentes de IA, recórrelas en Unreal Engine 5 y monta tráileres 3D con sonido. Prueba la demo interactiva de StudioAI 3D.",
+          "inLanguage": "es",
+          "isPartOf": {
+            "@id": "https://studioai3d.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://studioai3d.com/#software"
+          },
+          "relatedLink": [
+            "https://studioai3d.com/ia-para-blender/",
+            "https://studioai3d.com/ia-para-unreal-engine/",
+            "https://studioai3d.com/ia-para-trailers/"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://studioai3d.com/#software",
+          "url": "https://studioai3d.com/",
+          "name": "StudioAI 3D",
+          "applicationCategory": "DesignApplication",
+          "applicationSubCategory": "Creación de escenas y animación 3D",
+          "operatingSystem": "Windows",
+          "inLanguage": "es",
+          "description": "Estudio de escritorio para dirigir agentes de IA que construyen escenas editables en Blender. Permite crear un proyecto de Unreal Engine 5 y rodar tráileres con sonido.",
+          "image": "https://studioai3d.com/assets/frames/studio-obra.webp",
+          "screenshot": "https://studioai3d.com/assets/frames/studio-agentes.webp",
+          "featureList": [
+            "Planos y construcción por agentes",
+            "Recorrido en primera persona",
+            "Exportación de escenas editables",
+            "Guion gráfico, cámaras y sonido",
+            "Simulaciones de física"
+          ],
+          "softwareRequirements": "Blender 5, Python 3.11 o posterior, FFmpeg y una sesión de Claude o ChatGPT. La integración con Unreal requiere Unreal Engine 5."
+        }
+      ]
+    }
+    </script>
+    <meta name="theme-color" content="#111216">
+    <link rel="stylesheet" href="assets/styles.css">
+    <script defer src="assets/vendor/three.min.js"></script>
+    <script defer src="assets/island.js"></script>
+    <script defer src="assets/shared.js"></script>
+    <script defer src="assets/media.js"></script>
+    <script defer src="assets/player.js"></script>
+    <link rel="stylesheet" href="assets/lighthouse-game.css">
+    <link rel="stylesheet" href="assets/director.css">
+    <script defer src="assets/hero.js"></script>
+    <script defer src="assets/lighthouse-game.js"></script>
+    <script defer src="assets/director.js"></script>
+    <script defer src="assets/showcase.js"></script>
+    <script defer src="assets/physics.js"></script>
+    <script defer src="assets/estimator.js"></script>
+    <script defer src="assets/formats.js"></script>
+    <script defer src="assets/studio.js"></script>
+    <script defer src="assets/navigation.js"></script>
+    <script defer src="releases.js"></script>
+    <script defer src="assets/downloads.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#downloads">Ir a las descargas</a>
+    <header>
+      <div class="wrap">
+        <a href="#top" aria-label="StudioAI 3D, inicio" class="brand"><svg class="logo" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M17.3 1.8a1.6 1.6 0 0 1 1.4 0l14 7.5-6.1 3.4L18 8.1 9.4 12.7 3.3 9.3Z"/><path d="M2.5 12.1 16.4 20v14.1L3.3 26.7a1.6 1.6 0 0 1-.8-1.4zm31 0L19.6 20v14.1l13.1-7.4a1.6 1.6 0 0 0 .8-1.4Z"/><path d="m18 11.6 5.4 2.9-5.4 3-5.4-3Z"/></svg><span>StudioAI <span style="color:var(--orange);font-size:inherit">3D</span></span></a>
+        <nav id="links" aria-label="Secciones">
+          <a href="#studio">Estudio</a>
+          <a href="#how">Agentes</a>
+          <a href="#projects">Cine</a>
+          <a href="#game">Videojuego</a>
+          <a href="#physics">Física</a>
+          <a href="#performance">Consumo</a>
+          <a href="#formats">Formatos</a>
+          <a href="#faq">Preguntas</a>
+        </nav>
+        <a class="cta downloadTop" href="#downloads"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Descargar</a>
+        <button id="menu" aria-label="Menú" aria-controls="links" aria-expanded="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <noscript>Activa JavaScript para explorar el faro en 3D y reproducir los vídeos. Las demos están en la sección de descargas.</noscript>
+
+      <section id="hero">
+        <div class="wrap heroLayout">
+          <div class="intro">
+            <div class="eyebrow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg> Estudio 3D con IA para escritorio</div>
+            <h1>Crea un mundo.<br><em>Entra en él.</em></h1>
+            <p>Describe tu mundo o aporta un plano. Los agentes de StudioAI 3D lo construyen en Blender. Recórrelo en Unreal Engine 5 o rueda un tráiler con sonido.</p>
+            <div class="actions">
+              <a class="cta" href="#downloads"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Descargar demo</a>
+              <button class="outline" type="button" data-tour><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg> Recorrer el faro</button>
+            </div>
+            <div id="movieLine">
+              <button data-movie="5" aria-label="Ver el tráiler de El último tren, 23 segundos, con sonido"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></svg> Ver tráiler <small>0:23</small></button>
+              <i></i><span>Windows y macOS · Demo HTML</span>
+            </div>
+          </div>
+
+          <div class="visual">
+            <div id="dust" aria-hidden="true"></div>
+            <div class="halo" aria-hidden="true"><i class="tick" style="left:14%;top:14%"></i><i class="tick" style="right:4%;top:29%"></i><i class="tick" style="left:1%;top:60%"></i><i class="tick" style="right:16%;bottom:12%"></i></div>
+            <div id="world" class="scene">
+              <img fetchpriority="high" class="backup" alt="Diorama de un faro a rayas junto a una cabaña y un muelle" src="assets/frames/faro-3d.webp">
+              <canvas tabindex="0" aria-label="Faro de Bruma en 3D. Arrastra o usa las flechas para girar y pulsa Inicio para centrar."></canvas>
+              <div class="tag flip" data-anchor="-2.04,5.51,-.06" data-zone="1"><svg viewBox="0 0 24 24"><path d="M2 2 21 11 13 13 10 21Z"/></svg><span>Arquitecto</span></div>
+              <div class="tag" style="--c:#66dfba" data-anchor="2.51,3.54,.02" data-zone="3"><svg viewBox="0 0 24 24"><path d="M2 2 21 11 13 13 10 21Z"/></svg><span>Constructor</span></div>
+              <div class="tag flip" style="--c:#79baff" data-anchor="-1.85,1.22,2.14" data-zone="0"><svg viewBox="0 0 24 24"><path d="M2 2 21 11 13 13 10 21Z"/></svg><span>Detallista</span></div>
+            </div>
+            <div class="demoControls" role="group" aria-label="Simulación 3D del faro" hidden>
+              <div id="phase" aria-live="polite"></div>
+              <div class="modeRail">
+                <button id="build" type="button" aria-label="Ver a los agentes construir el faro">Construir</button>
+                <button id="direct" type="button" aria-haspopup="dialog">Cinemática</button>
+                <button id="gameOn" type="button" aria-haspopup="dialog">Videojuego</button>
+              </div>
+              <div class="sceneTools">
+                <button id="night" title="Día y noche" aria-label="Día y noche" aria-pressed="false"></button>
+                <button id="pause" aria-label="Pausar animación"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="facts">
+        <div class="wrap">
+          <a href="#how"><b>9</b><span>Perfiles de IA</span></a>
+          <a href="#projects"><b>172.100</b><span>Piezas en una villa</span></a>
+          <a href="#physics"><b>8</b><span>Efectos de física</span></a>
+          <a href="#formats"><b>4K</b><span>Resolución de foto</span></a>
+        </div>
+      </div>
+
+      <section id="studio" class="block" aria-labelledby="studioTitle">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg> Dentro del estudio</div>
+              <h2 id="studioTitle">Del plano a la partida.</h2>
+            </div>
+            <p>Una taberna medieval con un pozo en el patio. Así se transforma el encargo en una escena editable y jugable. Elige una vista para explorar la interfaz.</p>
+          </div>
+          <div class="studioDisplay">
+            <div id="deskSteps" role="group" aria-label="Vistas del software">
+              <button data-desk="plano" aria-pressed="false">
+                <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg> <span><b>Aprueba el plano</b><span>Comprueba las medidas en planta y alzado. Pide que el pozo quede más lejos de la puerta antes de dar luz verde a la obra.</span></span> <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button data-desk="agentes" aria-pressed="true">
+                <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg> <span><b>Sigue a los agentes</b><span>Observa cómo aparecen las piezas. Filtra por tarea, abre el informe de revisión o pide una pausa al terminar la fase.</span></span> <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button data-desk="obra" aria-pressed="false">
+                <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> <span><b>Revisa los interiores</b><span>Retira el tejado con la herramienta Corte y pide cambios por escrito. Una cámara a la altura de los ojos ayuda al revisor a detectar espacios vacíos.</span></span> <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button data-desk="biblioteca" aria-pressed="false">
+                <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> <span><b>Reutiliza tu biblioteca</b><span>Trae un banco, una farola o una maleta de otro proyecto. Los agentes también guardan personajes, materiales y herramientas para futuras escenas.</span></span> <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button data-desk="juego" aria-pressed="false">
+                <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01"/><path d="M17.32 5H6.68C4.37 5 3.2 6.69 2.8 9.18L1.56 16.8c-.42 2.7 2.3 3.71 3.85 2.03L8.1 16h7.8l2.69 2.83c1.55 1.68 4.27.67 3.85-2.03L21.2 9.18C20.8 6.69 19.63 5 17.32 5Z"/></svg> <span><b>Configura la partida</b><span>Elige la hora, el punto de salida y las reglas. Sal al patio para probar las distancias o sube a la planta de arriba en primera persona.</span></span> <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button data-desk="juego-andar" aria-pressed="false">
+                <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg> <span><b>Juega en primera persona</b><span>En esta partida hay siete luces por recoger. Sigue el brillo de la puerta, entra en la taberna y encuentra las demás antes de que acabe el tiempo.</span></span> <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <figure>
+              <button id="enlargeDesk" type="button" aria-label="Ampliar captura del escritorio">
+                <img id="deskImage" loading="lazy" decoding="async" width="1440" height="900" src="assets/frames/studio-agentes.webp" alt="Panel de agentes durante la construcción de la taberna">
+                <span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span>
+              </button>
+              <figcaption>Interfaz de escritorio con datos de ejemplo <span id="deskCount" aria-live="polite">02 / 06</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="how">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">Cómo funciona</div>
+              <h2>Nueve especialistas.<br>Una sola escena.</h2>
+            </div>
+            <p>Elige Claude, ChatGPT o ambos. En la villa medieval, los agentes repartieron 172.100 piezas entre 47 zonas. Explora el trabajo de cada perfil.<a class="guideLink" href="ia-para-blender/index.html">IA para Blender</a></p>
+          </div>
+          <div class="teamLayout">
+            <div id="roles" role="group" aria-label="Explorar los nueve perfiles del equipo de IA"></div>
+            <div class="profile" id="profile">
+              <div class="exampleImage">
+                <img loading="lazy" id="roleImage" alt="">
+                <span id="roleLabel" class="overline"></span>
+              </div>
+              <div class="roleStory" aria-live="polite">
+                <h3 id="roleTitle"></h3>
+                <p id="roleDesc"></p>
+                <div id="roleProof"></div>
+              </div>
+            </div>
+          </div>
+          <div class="teamFoot">
+            <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg><span><b>Trabajo en paralelo</b> El modo automático coordina hasta 12 agentes. En modo manual puedes asignar hasta 16.</span></div>
+            <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span><b>Una biblioteca propia</b> Reutiliza casas, herramientas, personas y materiales. Cada proyecto conserva su copia.</span></div>
+            <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg><span><b>Materiales de fotografía</b> Con tu permiso, el equipo busca texturas en Poly Haven. Revisa las propuestas y su tamaño antes de descargarlas.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="block">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">Cine y sonido</div>
+              <h2>Dirige cada plano.</h2>
+            </div>
+            <p>El director propone un guion gráfico y tú ajustas las tomas. En <i>El último tren</i>, doce planos y una cartela cuentan la historia en 23 segundos.<a class="guideLink" href="ia-para-trailers/index.html">IA para tráileres</a></p>
+          </div>
+          <div class="projectPicker" role="group" aria-label="Elegir una película de muestra">
+            <button data-project="3" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg> El último tren</button>
+            <button data-project="1" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg> Villa medieval</button>
+            <button data-project="2" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Taberna</button>
+            <button data-project="0" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.2 12.27 20 6H4l1.8 6.27a1 1 0 0 0 .95.73h10.5a1 1 0 0 0 .96-.73Z"/><path d="M8 13v9"/><path d="M16 22v-9"/><path d="m9 6 1 7"/><path d="m15 6-1 7"/><path d="M12 6V2"/><path d="M13 2h-2"/></svg> Faro</button>
+          </div>
+          <div class="cinema">
+            <div class="cinemaMovie">
+              <div id="projectFrame">
+                <img loading="lazy" id="projectImage" alt="">
+                <div class="topFilm"><span id="timeStamp"></span><span>Original · 1920 × 804</span></div>
+                <button id="watchCase" data-movie="5"><span class="play"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span><span id="watchLabel"></span></button>
+              </div>
+              <div id="timeline" role="group" aria-label="Fotogramas seleccionados"></div>
+            </div>
+            <div class="bio" aria-live="polite">
+              <div class="eyebrow" id="caseLabel"></div>
+              <h3 id="caseTitle"></h3>
+              <p id="caseDescription"></p>
+              <dl id="caseMetrics"></dl>
+              <div id="frameDetails"></div>
+            </div>
+          </div>
+          <div class="teamFoot filmTools">
+            <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg><span><b>Dirige al reparto</b> Decide quién aparece en cada toma, qué hace y hacia dónde mira. Ajusta la ropa, el peinado y la postura desde la obra.</span></div>
+            <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg><span><b>Prepara la toma</b> Elige la luz, la lluvia o la nieve. Sincroniza el momento en que el tren asoma por el túnel con un movimiento de cámara.</span></div>
+            <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><span><b>Mezcla el sonido</b> Combina 34 efectos con tus archivos. La distancia y las paredes cambian lo que oyes. Puedes rehacer la mezcla sin volver a rodar.</span></div>
+          </div>
+          <p class="audioNote"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z M16 9a5 5 0 0 1 0 6 M19 6a9 9 0 0 1 0 12"/></svg> Los tráileres incluyen el sonido original de cada escena.</p>
+        </div>
+      </section>
+
+      <section class="block" id="game" aria-labelledby="gameTitle">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01"/><path d="M17.32 5H6.68C4.37 5 3.2 6.69 2.8 9.18L1.56 16.8c-.42 2.7 2.3 3.71 3.85 2.03L8.1 16h7.8l2.69 2.83c1.55 1.68 4.27.67 3.85-2.03L21.2 9.18C20.8 6.69 19.63 5 17.32 5Z"/></svg> Videojuego</div>
+              <h2 id="gameTitle">Al otro lado de la cámara.</h2>
+            </div>
+            <p>Juega dentro del estudio o lleva la escena a un proyecto editable de Unreal Engine 5 en Windows. Repite la construcción, explora a pie y rueda con tus cámaras.<a class="guideLink" href="ia-para-unreal-engine/index.html">IA para Unreal Engine</a></p>
+          </div>
+          <figure class="walkGallery">
+            <div class="walkArt">
+              <img id="walkShot" loading="lazy" decoding="async" alt="Barcas en la niebla frente al castillo iluminado" src="assets/frames/archipielago.webp" width="1920" height="804">
+              <span class="overline" id="walkType">Cine · Exterior</span>
+              <div class="walkInfo" aria-live="polite">
+                <h3 id="walkName">El castillo del lago</h3>
+                <p id="walkText">145.157 piezas repartidas en 43 zonas. Cambia de vista para pasar del exterior a las capturas del modo de juego.</p>
+              </div>
+              <div class="walkArrows">
+                <button aria-label="Vista anterior del castillo" data-direction="-1"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button aria-label="Vista siguiente del castillo" data-direction="1"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </div>
+            <figcaption role="group" aria-label="Elegir vista del castillo">
+              <button data-walk="0" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg> Lago</button>
+              <button data-walk="1" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg> Comedor</button>
+              <button data-walk="2" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01"/><path d="M17.32 5H6.68C4.37 5 3.2 6.69 2.8 9.18L1.56 16.8c-.42 2.7 2.3 3.71 3.85 2.03L8.1 16h7.8l2.69 2.83c1.55 1.68 4.27.67 3.85-2.03L21.2 9.18C20.8 6.69 19.63 5 17.32 5Z"/></svg> Bodegas</button>
+              <button data-walk="3" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m7-2h.01M18 10h.01"/><path d="M17.32 5H6.68C4.37 5 3.2 6.69 2.8 9.18L1.56 16.8c-.42 2.7 2.3 3.71 3.85 2.03L8.1 16h7.8l2.69 2.83c1.55 1.68 4.27.67 3.85-2.03L21.2 9.18C20.8 6.69 19.63 5 17.32 5Z"/></svg> Torre</button>
+            </figcaption>
+          </figure>
+          <div class="destinations">
+            <article><h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> En el estudio</h3><p>Camina con WASD, mira con el ratón o pulsa F para volar. La app incluye su propio visor jugable. <span id="tourCopy">Aquí puedes probar una visita guiada en 3D.</span></p><button class="textAction" data-tour>Recorrer el faro <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></article>
+            <article><h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg> Unreal Engine 5</h3><p>Con Unreal instalado puedes crear un proyecto editable, repetir la construcción, recorrer la escena a pantalla completa y rodar el guion de Cine.</p><a class="textAction" href="#unrealHelp" data-engine>Ver requisitos <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></article>
+            <article><h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg> Unity</h3><p>El estudio detecta el editor y te guía hasta la exportación FBX. Importa el archivo en Unity y monta allí tu proyecto de juego.</p><a class="textAction" href="#formats" data-unity>Ver formato FBX <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="physics">
+        <div class="wrap">
+          <div class="effects">
+            <div class="impactCopy">
+              <div class="eyebrow">Física en Blender</div>
+              <h2>Haz que caiga.<br><em>Conserva el original.</em></h2>
+              <p>El agente estudia los materiales y los apoyos del edificio y propone tres formas de romperlo. Tú eliges el efecto, la dirección y la fuerza. La simulación se guarda aparte para que puedas repetir la toma.</p>
+              <div class="effectChoices" role="group" aria-label="Vídeos de ejemplo">
+                <button data-impact="4" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Taberna</button>
+                <button data-impact="3" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg> Castillo</button>
+              </div>
+            </div>
+            <div class="impactViewer">
+              <div class="movieView">
+                <video id="impactClip" preload="none" playsinline></video>
+                <button id="impactPlay" aria-label="Reproducir demolición"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
+                <div id="impactProblem" hidden>No se ha podido reproducir el vídeo. Prueba otra vez o elige la otra simulación.</div>
+              </div>
+              <div class="transport">
+                <button id="impactToggle" aria-label="Reproducir simulación"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
+                <output id="impactTime">0:00</output>
+                <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Momento de la simulación">
+                <output id="impactEnd">0:20</output>
+                <button id="impactVolume" aria-label="Silenciar simulación"></button>
+                <button id="speed" title="Cambiar velocidad" aria-label="Cambiar velocidad">1×</button>
+                <button id="expandImpact" aria-label="Ampliar vídeo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="effectsDetails">
+            <div>
+              <h3>Ocho efectos de demolición</h3>
+              <p>Terremoto, bola de demolición, explosión, catapultas, demolición controlada, vuelco, meteorito y tornado.</p>
+            </div>
+            <div>
+              <h3>De la simulación al montaje</h3>
+              <p>Revisa la caída a cámara lenta, añade la toma al guion o exporta las ruinas. El polvo, el fuego y las esquirlas pequeñas se quedan en el render.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="performance" aria-labelledby="estimatorTitle">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">Rendimiento</div>
+              <h2 id="estimatorTitle">Calcula tiempo<br>y consumo.</h2>
+            </div>
+            <p>Compara el tiempo y los tokens que necesitarías para una casa o un pueblo entero. Ajusta el detalle, añade interiores y comprueba si el proyecto cabe en tu presupuesto.</p>
+          </div>
+          <div class="estimator">
+            <div class="config">
+              <h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg> Configura tu obra</h3>
+              <fieldset>
+                <legend>Tamaño</legend>
+                <div class="sizes" id="sizeButtons">
+                  <button data-size="0"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Casa</button>
+                  <button data-size="1" aria-pressed="true"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg> Edificio</button>
+                  <button data-size="2"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg> Conjunto</button>
+                  <button data-size="3"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg> Pueblo</button>
+                </div>
+              </fieldset>
+              <div class="pair">
+                <label>
+                  Calidad
+                  <select id="quality">
+                    <option value="0">Rápida</option>
+                    <option value="1" selected>Normal</option>
+                    <option value="2">Máxima</option>
+                  </select>
+                </label>
+                <label>
+                  Detalle
+                  <select id="detail">
+                    <option value="0">Sencillo</option>
+                    <option value="1" selected>Rico</option>
+                    <option value="2">Extremo</option>
+                  </select>
+                </label>
+              </div>
+              <label class="switchLine">
+                <span>Incluir interiores<small>Muebles, escaleras e iluminación</small></span>
+                <input id="inside" type="checkbox" role="switch">
+              </label>
+              <label class="switchLine">
+                <span>Revisión de cerca<small id="reviewHint">El revisor busca huecos a la altura de los ojos.</small></span>
+                <input id="closeReview" type="checkbox" role="switch" checked>
+              </label>
+              <label class="capLine">
+                <span>Tope de tokens<small>En millones · Opcional</small></span>
+                <input id="tokenCap" type="text" inputmode="decimal" placeholder="Sin tope" autocomplete="off" aria-describedby="capMessage" maxlength="12">
+              </label>
+            </div>
+            <div class="estimate">
+              <div class="estimateTop">
+                <span class="eyebrow">Estimación</span>
+                <button id="resetEstimate"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Restablecer</button>
+              </div>
+              <div id="numbers" aria-live="polite" aria-atomic="true">
+                <div><span>Tiempo de obra</span><b id="estTime"></b></div>
+                <div><span>Tokens de IA</span><b id="estTokens"></b></div>
+              </div>
+              <div id="workBars" aria-hidden="true"></div>
+              <p id="estimateNotes"></p>
+              <div class="capInfo">
+                <div id="capGauge" hidden aria-hidden="true"><i></i></div>
+                <p id="capMessage" role="status"></p>
+                <p>La app avisa al 80 % del tope. Al alcanzarlo, los agentes terminan sus tareas y la obra queda en pausa. El consumo puede superar el tope.</p>
+              </div>
+              <small>Este cálculo orientativo no consume tokens. La app ajusta sus previsiones con el historial de obras de tu equipo.</small>
+            </div>
+          </div>
+          <div id="measured">
+            <div class="benchmarkHead">
+              <div>
+                <h3>Mediciones en una RTX 3080 Ti</h3>
+                <p>Los tiempos dependen del equipo, de la escena y de los modelos elegidos.</p>
+              </div>
+              <div class="benchTabs" role="group" aria-label="Comparar mediciones">
+                <button data-bench="0" aria-pressed="true">Obra</button>
+                <button data-bench="1">Cine y foto</button>
+                <button data-bench="2">Física</button>
+              </div>
+            </div>
+            <div id="benchTable" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="formats" class="block">
+        <div class="wrap">
+          <div class="exportInfo">
+            <div>
+              <div class="eyebrow">Exportación</div>
+              <h2>Elige la salida.</h2>
+              <p>Elige el destino para ver qué puedes llevarte y cómo seguir trabajando fuera del estudio.</p>
+            </div>
+            <div class="formatBody">
+              <div class="outputTabs" role="group" aria-label="Formatos de salida">
+                <button data-output="0" aria-pressed="true">BLEND</button>
+                <button data-output="1">GLB</button>
+                <button data-output="2">FBX</button>
+                <button data-output="3">USD</button>
+                <button data-output="4">OBJ</button>
+                <button data-output="5">STL</button>
+                <button data-output="6">PNG</button>
+                <button data-output="7">MP4</button>
+              </div>
+              <div id="outputCard" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="downloads" aria-labelledby="downloadTitle">
+        <div class="wrap">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">Descargas</div>
+              <h2 id="downloadTitle">Prueba la interfaz.</h2>
+            </div>
+            <p>Elige el aspecto de Windows o macOS y explora el faro en tu navegador. Esta demo de interfaz funciona sin conexión. La creación con IA y los motores de juego requieren la aplicación de escritorio.</p>
+          </div>
+          <div class="choices">
+            <article id="download-win" class="platform">
+              <h3><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 1h10.15v10.15H1zm11.85 0H23v10.15H12.85zM1 12.85h10.15V23H1zm11.85 0H23V23H12.85z"/></svg>Windows <small>Instalador .exe aún no disponible</small></h3>
+              <a class="thumb" href="downloads/StudioAI3D-Demo-Windows.html" aria-label="Explorar la vista de Windows">
+                <img loading="lazy" decoding="async" width="1080" height="675" src="assets/frames/preview-windows.webp" alt="Vista de StudioAI 3D en Windows con el faro en el visor">
+              </a>
+              <div class="row">
+                <a data-save="win" href="downloads/StudioAI3D-Demo-Windows.html" download="StudioAI3D-Demo-Windows.html" class="outline" aria-label="Descargar la demo HTML de Windows"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Descargar demo</a>
+                <a class="demoLink" href="downloads/StudioAI3D-Demo-Windows.html">Ver interfaz <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              </div>
+            </article>
+            <article id="download-mac" class="platform">
+              <h3><svg class="os-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.62.7c.08 1.36-.47 2.67-1.22 3.57-.86 1.03-2.17 1.81-3.54 1.72-.16-1.29.55-2.68 1.27-3.5C13.94 1.53 15.38.78 16.62.7ZM21 17.12c-.42 1.32-.97 2.35-1.77 3.53-1.04 1.48-2.11 2.95-3.81 2.98-1.48.02-2.01-.91-3.86-.91s-2.46.89-3.82.96c-1.64.06-2.86-1.63-3.9-3.12C1.73 17.5.12 11.84 2.29 8.67a6 6 0 0 1 4.93-2.78c1.57-.03 3.04 1.04 3.98 1.04.95 0 2.66-1.28 4.56-1.09 1.56.07 3.02.66 4.19 2.28-3.61 2.25-3.07 7.48 1.05 9Z" transform="translate(1 0)"/></svg>macOS <small>Instalador .dmg aún no disponible</small></h3>
+              <a class="thumb" href="downloads/StudioAI3D-Demo-macOS.html" aria-label="Explorar la vista de macOS">
+                <img loading="lazy" decoding="async" width="1080" height="675" src="assets/frames/preview-macos.webp" alt="Vista de StudioAI 3D en macOS con el faro en el visor">
+              </a>
+              <div class="row">
+                <a data-save="mac" href="downloads/StudioAI3D-Demo-macOS.html" download="StudioAI3D-Demo-macOS.html" class="outline" aria-label="Descargar la demo HTML de macOS"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Descargar demo</a>
+                <a class="demoLink" href="downloads/StudioAI3D-Demo-macOS.html">Ver interfaz <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              </div>
+            </article>
+          </div>
+          <p class="deliveryNote"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Demo HTML · 6,5 MB · Cinco vídeos con sonido. La generación con IA requiere la aplicación de escritorio.</p>
+          <p id="downloadStatus" role="status"></p>
+        </div>
+      </section>
+
+      <section id="faq" class="block">
+        <div class="wrap faq">
+          <div>
+            <div class="eyebrow">Ayuda</div>
+            <h2>Preguntas<br>frecuentes.</h2>
+          </div>
+          <div>
+            <details>
+              <summary>¿Qué incluye la demo? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>Un archivo HTML con el visor 3D, los menús y los controles de escritorio simulados. Puedes probar cambios en la escena y guardar una captura PNG. Elige Windows o macOS para abrir la demo con ese diseño. <span id="demoAvailability">Los instaladores nativos todavía no están disponibles.</span></p>
+            </details>
+            <details>
+              <summary>¿Qué puedo probar en esta página? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>La simulación de la portada muestra cómo tres agentes levantan un faro. Puedes dirigir la cámara, jugar en primera persona o explorar cuatro miradores. La demo descargable te permite probar los controles del estudio sin iniciar sesión.</p>
+            </details>
+            <details>
+              <summary>¿Qué necesito para generar mis propias escenas? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>La versión de desarrollo para Windows requiere Blender 5, Python 3.11 o posterior, FFmpeg y una sesión iniciada en los servicios de IA que elijas. Puedes trabajar con Claude, ChatGPT o ambos. Los proyectos grandes necesitan más memoria y espacio en disco.</p>
+            </details>
+            <details>
+              <summary>¿Dónde se ejecuta y qué consume? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>La geometría, los renders y los archivos se procesan en tu equipo. Tus instrucciones y referencias se envían a las IA que selecciones y consumen la cuota de tus cuentas. El programa estima el tiempo y el consumo antes de construir. Para una escena grande con vídeo, conviene dejar al menos 10 GB libres en disco.</p>
+            </details>
+            <details>
+              <summary>¿Qué son los tokens y cuándo se consumen? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>Son las unidades que los modelos de IA usan para procesar tus instrucciones y generar respuestas. Crear la escena, revisar los detalles, escribir un guion y analizar un edificio consumen cuota. Renderizar, calcular la caída y exportar el archivo se hacen en tu equipo.</p>
+            </details>
+            <details>
+              <summary>¿Puedo elegir quién hace cada parte? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>Sí. Puedes asignar modelos a nueve puestos. El inventor crea herramientas y el especialista en personas define el reparto. En construcción, interiores y detalles también puedes repartir las tareas entre varios modelos.</p>
+            </details>
+            <details>
+              <summary>¿Qué tipos de escena funcionan mejor? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>Arquitectura, mecanismos y paisajes son buenos puntos de partida. Para un edificio concreto, añade un plano y varias vistas. Para personas detalladas necesitas el complemento MPFB de Blender. Sin él se generan figuras sencillas. Los personajes pueden caminar, correr o bailar y todavía no sujetan objetos. La física sirve para efectos visuales, sin validez como cálculo estructural.</p>
+            </details>
+            <details>
+              <summary>¿Qué pasa si paro una construcción? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>En obras de más de 14 zonas, el arquitecto divide el trabajo en fases. Cada fase se revisa y guarda con su propio archivo de Blender. Puedes parar al acabar una fase, pedir cambios o exportarla y continuar otro día. Si se agota la cuota, retoma la obra desde lo pendiente.</p>
+            </details>
+            <details id="unrealHelp">
+              <summary>¿Necesito Unreal Engine o Unity para jugar? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>El modo en primera persona está integrado en la aplicación. La integración con motores externos está preparada para Windows. Para crear un proyecto de Unreal, instala Unreal Engine 5 y reserva unos 15 GB libres en disco. Las escenas grandes requieren bastante memoria. En Unity, la creación del proyecto y la importación del FBX son manuales.</p>
+            </details>
+            <details>
+              <summary>¿Cómo se comparten recursos entre obras? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>La biblioteca local reúne modelos, personas, herramientas y materiales. Cada proyecto utiliza copias independientes. Puedes desactivar la biblioteca en Más ajustes. Para buscar materiales fotográficos CC0 de Poly Haven, el programa pide permiso para conectarse.</p>
+            </details>
+            <details>
+              <summary>¿Puedo llevar el modelo a otros programas? <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
+              <p>Guarda la escena de Blender o usa GLB, FBX o USD para transferir animaciones. OBJ y STL sirven para geometría estática. También puedes exportar ruinas por separado, sin partículas de polvo, fuego ni esquirlas pequeñas.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="outro">
+        <div class="wrap">
+          <h2>Explora el estudio.</h2>
+          <a class="cta large" href="#downloads"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Descargar la demo</a>
+        </div>
+      </section>
+    </main>
+    <dialog id="deskZoom" class="studioModal" aria-labelledby="zoomTitle">
+      <div class="modalBar">
+        <b id="zoomTitle"></b>
+        <div>
+          <button data-desk-dir="-1" aria-label="Captura anterior"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button data-desk-dir="1" aria-label="Captura siguiente"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button data-close aria-label="Cerrar captura" autofocus><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+      </div>
+      <img alt="" id="zoomShot" width="1440" height="900">
+    </dialog>
+    <dialog id="tour" class="studioModal" aria-labelledby="tourTitle">
+      <div class="modalBar">
+        <b id="tourTitle">Faro de Bruma <span>· Visita guiada en 3D</span></b>
+        <div>
+          <button type="button" aria-label="Noche en el faro" id="tourLight" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+          <button type="button" aria-label="Cerrar recorrido" data-close autofocus><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+      </div>
+      <div id="tourWindow"></div>
+      <div class="tourBar">
+        <span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg> Arrastra para mirar</span>
+        <div role="group" aria-label="Puntos de vista">
+          <button data-place="0" aria-pressed="true">Muelle</button>
+          <button data-place="1" aria-pressed="false">Sendero</button>
+          <button data-place="2" aria-pressed="false">Mirador</button>
+          <button data-place="3" aria-pressed="false">Linterna</button>
+        </div>
+        <span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg> A / D para cambiar</span>
+      </div>
+    </dialog>
+
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#top"><svg class="logo" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M17.3 1.8a1.6 1.6 0 0 1 1.4 0l14 7.5-6.1 3.4L18 8.1 9.4 12.7 3.3 9.3Z"/><path d="M2.5 12.1 16.4 20v14.1L3.3 26.7a1.6 1.6 0 0 1-.8-1.4zm31 0L19.6 20v14.1l13.1-7.4a1.6 1.6 0 0 0 .8-1.4Z"/><path d="m18 11.6 5.4 2.9-5.4 3-5.4-3Z"/></svg><span>StudioAI <span style="color:var(--orange);font-size:inherit">3D</span></span></a>
+        <a href="#top" class="row">Volver arriba <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+      </div>
+    </footer>
+  </body>
+</html>

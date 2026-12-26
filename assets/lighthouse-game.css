@@ -1,0 +1,75 @@
+/* El diálogo utiliza el canvas del faro y conserva el flujo de la portada. */
+dialog#lighthouseGame{width:min(1190px,96vw);height:min(820px,94dvh);padding:0;overflow:hidden;isolation:isolate;border:1px solid #444854;background:#15171c;border-radius:18px;color:#fafafc;overscroll-behavior:contain}
+#lighthouseGame[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#lighthouseGame .lgTop,#lgControls,.lgCount,.lgCount span,.lgEnd,.lgGoal{display:flex;align-items:center}
+#lighthouseGame .lgTop{gap:14px;padding:14px 19px;border-bottom:1px solid #ffffff13;background:#191b20}
+.lgTop .lgSeal,.lgTop .lgClose{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:11px}
+.lgTop .lgSeal{background:#ff87451c;color:var(--orange)}
+.lgTop .lgSeal svg{width:23px;height:23px}
+#lgTitle,.lgEnd strong{font-size:18px;font-weight:800;letter-spacing:-.6px;line-height:1.28}
+.lgTop p,.lgEnd p{margin:2px 0 0;font-size:13px;font-weight:500;line-height:1.42;color:#c7cbd4}
+.lgCount{gap:12px;margin-left:auto;white-space:nowrap;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.lgCount span{gap:4px}
+.lgCount svg{width:17px;color:#656c7b}
+.lgCount svg.lgLit{color:#ffb82c;filter:drop-shadow(0 0 7px #ffae3455)}
+.lgTop .lgClose{background:#ffffff0b;border:1px solid #ffffff1a;color:#cbd1db;margin-left:4px}
+.lgTop .lgClose:hover{background:#ffffff19;color:white}
+.lgField{position:relative;min-width:0;min-height:0;isolation:isolate;overflow:hidden;user-select:none;touch-action:none}
+.lgField #world,.lgField #world.night{position:absolute;inset:0;background:linear-gradient(179deg,#0d1934,#354e76 45%,#ebb294 65%,#263d5e)}
+.lgField #world .tag{display:none}
+.lgField #world canvas{touch-action:none;outline-offset:-3px}
+.lgField::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(0deg,#080a1355,transparent 25%,transparent 80%,#09142440)}
+.lgMap,.lgGoal,.lgMessage,.lgEnd,.lgAim,.lgStick{position:absolute;z-index:1}
+.lgMap{top:16px;right:17px;width:clamp(98px,10vw,138px);pointer-events:none;filter:drop-shadow(0 5px 13px #0616254a)}
+.lgGoal,.lgMessage,.lgAim,.lgEnd{background:#11151dee;border:1px solid #ffffff26;box-shadow:0 6px 26px #05081832;backdrop-filter:blur(8px)}
+.lgGoal,.lgMessage{left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:30px;font-size:13px;padding:8px 15px;pointer-events:none}
+.lgGoal{bottom:22px;gap:8px}.lgGoal span{display:flex;color:#ff914b}.lgGoal svg{stroke-width:2.5}
+.lgMessage{top:24px;color:#ffd47d;font-weight:750}
+.lgAim{bottom:20px;right:20px;padding:10px 15px;border-radius:24px;font-weight:700;font-size:13px;min-height:43px}
+.lgAim:hover{background:#30333c}.lgAim svg{color:var(--orange)}
+.lgStick{width:109px;aspect-ratio:1;border:1px solid #ffffff73;background:radial-gradient(#172230aa,#1d27356e);border-radius:50%;bottom:22px;left:24px;touch-action:none;display:none}
+.lgStick i{width:38%;aspect-ratio:1;border-radius:50%;background:#ff975bf5;border:2px solid #ffd1abcc;box-shadow:0 4px 11px #0005}
+.lgEnd{bottom:25px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:17px 19px;border-radius:16px;gap:28px}
+.lgEnd .cta{font-size:14px;white-space:nowrap}
+#lgControls{justify-content:center;gap:30px;padding:14px 18px;font-weight:600;font-size:12px;color:#bac1cd;line-height:1.35;border-top:1px solid #ffffff1c}
+#lgControls span{display:inline-flex;align-items:center;gap:5px}
+#lgControls kbd{font:600 11px var(--mono);padding:3px 6px;border-radius:5px;border:1px solid #ffffff22;background:#ffffff0d;color:#eef0f6}
+#lgControls kbd:last-child{margin-right:4px}
+#lgControls .lgTouch{display:none}
+@media(any-pointer:coarse),(max-width:850px){
+  .lgStick{display:flex}
+  #lgControls .lgTouch{display:inline-flex}
+  #lgControls .lgKeys{display:none}
+  .lgGoal{top:17px;left:15px;bottom:auto;transform:none}
+  .lgMessage{top:auto;bottom:140px}
+}
+@media(max-width:600px){
+  dialog#lighthouseGame{width:96vw;height:94dvh;border-radius:14px}
+  #lighthouseGame .lgTop{gap:10px;padding:12px}
+  .lgTop .lgSeal{display:none}
+  #lgTitle{font-size:16px}
+  .lgTop p,.lgEnd p{max-width:215px;font-size:12px}
+  .lgTop .lgCount{flex-direction:column;gap:1px;font-size:12px}
+  .lgCount svg{width:13px}
+  .lgTop .lgClose{width:36px;height:36px;margin-left:0}
+  .lgGoal{top:15px;left:12px;font-size:12px;padding:8px 12px}
+  .lgMap{width:94px;top:10px;right:10px}
+  .lgStick{left:15px;bottom:18px;width:101px}
+  .lgAim{bottom:19px;right:15px}
+  #lgControls{font-size:11px;gap:13px;text-align:center;padding:11px}
+  #lgControls .ic{display:none}
+  .lgEnd{flex-direction:column;text-align:center;gap:11px;bottom:16px;padding:14px 22px}
+}
+@media(max-height:500px){
+  #lighthouseGame .lgTop{padding:7px 12px}
+  #lgTitle{font-size:15px}
+  #lgMission{font-size:11px;margin:0}
+  #lgControls{display:none}
+  .lgMap{width:85px;top:8px;right:8px}
+  .lgStick{width:85px;bottom:14px;left:14px}
+  .lgGoal{top:10px;bottom:auto;left:10px;transform:none}
+  .lgMessage{top:auto;bottom:13px}
+  .lgEnd{gap:9px;padding:9px 13px;bottom:9px;flex-direction:row}
+  .lgEnd strong{font-size:15px}
+  .lgEnd p{display:none}
+}
