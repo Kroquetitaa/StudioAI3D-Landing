@@ -33,10 +33,10 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
-      - name: Verificar la lista de espera con SQLite en memoria
+      - name: Verificar la lista y el panel con SQLite en memoria
         run: |
           node --check _worker.js
-          node --test tests/waitlist.test.mjs
+          node --test tests/waitlist.test.mjs tests/admin.test.mjs
 
       - name: Comprobar y aislar los archivos públicos
         shell: bash
@@ -49,6 +49,8 @@ jobs:
             echo "::error::Los archivos del sitio no pueden ser enlaces simbólicos."
             exit 1
           fi
+          node tools/pack-admin.mjs "$RUNNER_TEMP/site"
+          node --check "$RUNNER_TEMP/site/_worker.js"
           node tools/version-assets.mjs "$RUNNER_TEMP/site"
           cd "$RUNNER_TEMP/site"
           for file in index.html ia-para-{blender,unreal-engine,trailers}/index.html assets/{navigation,beta,waitlist}.css assets/{downloads,waitlist,language,translations}.js _worker.js _routes.json sitemap.xml; do

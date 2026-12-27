@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#101114">
+  <title>Administración · StudioAI 3D</title>
+  <link rel="icon" href="/assets/studioai3d.svg">
+  <link rel="stylesheet" href="/admin/panel.css">
+  <script defer src="/admin/panel.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="#resumen"><img width="34" height="34" src="/assets/studioai3d.svg" alt=""><span>StudioAI <b>3D</b></span></a>
+      <nav aria-label="Administración">
+        <a href="#resumen" aria-current="page"><i data-icon="grid"></i>Resumen</a>
+        <a href="#contactos"><i data-icon="users"></i>Contactos</a>
+        <a href="#correos"><i data-icon="mail"></i>Correos</a>
+      </nav>
+      <div class="account">
+        <a href="/" class="site" rel="noopener noreferrer" target="_blank">Ver web <i data-icon="link"></i></a>
+        <button id="logout" title="Cerrar sesión"><i data-icon="logout"></i>Salir</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="contenido" tabindex="-1">
+    <div class="heading">
+      <div>
+        <div class="eyebrow"><i data-icon="shield"></i> Administración privada</div>
+        <h1 id="pageTitle" tabindex="-1">Comunidad</h1>
+      </div>
+      <div class="tools">
+        <div id="updated" class="caption" role="status"></div>
+        <button class="ghost" id="reload" title="Actualizar datos" aria-label="Actualizar datos"><i data-icon="reload"></i></button>
+        <a class="primary" id="new" href="#redactar"><i data-icon="edit"></i>Nuevo correo</a>
+      </div>
+    </div>
+    <div id="notice" class="notice" hidden role="alert"></div>
+
+    <section id="summary" aria-label="Resumen">
+      <div class="metrics">
+        <button class="box metric" data-segment="all">
+          <span class="label"><i data-icon="users"></i>Lista de espera</span>
+          <strong id="total">—</strong>
+          <span class="caption">Todos los contactos</span>
+          <i data-icon="link" class="jump"></i>
+        </button>
+        <button class="box metric mint" data-segment="newsletter">
+          <span class="label"><i data-icon="mail"></i>Newsletter</span>
+          <strong id="news">—</strong>
+          <span class="caption" id="newsRate">Con novedades</span>
+          <i data-icon="link" class="jump"></i>
+        </button>
+        <button class="box metric sky" data-segment="betaOnly">
+          <span class="label"><i data-icon="bell"></i>Solo beta</span>
+          <strong id="beta">—</strong>
+          <span class="caption">Solo aviso de lanzamiento</span>
+          <i data-icon="link" class="jump"></i>
+        </button>
+        <div class="box metric violet">
+          <span class="label"><i data-icon="trend"></i>Nuevas altas</span>
+          <strong id="recent">—</strong>
+          <span class="caption" id="periodCaption">Últimos 30 días</span>
+        </div>
+      </div>
+      <div class="charts">
+        <section class="box activity">
+          <div class="subhead">
+            <h2>Altas diarias <small>UTC</small></h2>
+            <div class="segments" role="group" aria-label="Período">
+              <button data-days="7" aria-pressed="false">7 días</button>
+              <button data-days="30" aria-pressed="true">30 días</button>
+              <button data-days="90" aria-pressed="false">90 días</button>
+            </div>
+          </div>
+          <div class="chartHead">
+            <div class="legend"><span>Lista de espera</span><span class="mint">Con newsletter</span></div>
+            <span class="caption" id="dayValue"></span>
+          </div>
+          <div id="plot" role="slider" tabindex="0" aria-label="Altas por día. Usa las flechas para recorrer el período." aria-valuemin="1" aria-valuemax="30" aria-valuenow="30">
+            <svg id="trend" aria-hidden="true"></svg>
+            <p class="caption" id="chartEmpty" hidden>Sin altas en este período</p>
+          </div>
+        </section>
+        <section class="box locales">
+          <h2>Idiomas</h2>
+          <div class="distribution">
+            <div class="ring" aria-hidden="true">
+              <svg id="donut" viewBox="0 0 124 124"><circle r="53" cx="62" cy="62"></circle></svg>
+              <b id="localeCount" data-unit="idiomas">—</b>
+            </div>
+            <ul id="localeList" aria-label="Contactos por idioma"></ul>
+          </div>
+        </section>
+      </div>
+      <section class="box listBox">
+        <div class="subhead"><h2>Últimas altas</h2><a class="accent" href="#contactos">Ver contactos<i data-icon="next"></i></a></div>
+        <div id="latest"></div>
+      </section>
+    </section>
+    <section id="contacts" hidden aria-label="Contactos">
+      <div class="box listBox">
+        <div class="filterBar">
+          <label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="Buscar por correo" placeholder="Buscar por correo" maxlength="254" autocomplete="off"></label>
+          <select id="group" aria-label="Suscripción">
+            <option value="all">Toda la lista</option>
+            <option value="newsletter">Con newsletter</option>
+            <option value="betaOnly">Solo beta</option>
+          </select>
+          <select id="language" aria-label="Idioma"></select>
+          <button type="button" class="muted" id="clear" hidden>Limpiar filtros</button>
+        </div>
+        <div id="results"></div>
+        <div class="pager">
+          <p id="countLabel" class="caption" role="status"></p>
+          <div>
+            <button type="button" class="ghost" id="previous" aria-label="Página anterior" disabled><i data-icon="left"></i></button>
+            <button type="button" class="ghost" id="next" aria-label="Página siguiente" disabled><i data-icon="right"></i></button>
+          </div>
+        </div>
+      </div>
+      <p class="note">Todos los contactos reciben el aviso de lanzamiento. Solo quienes han marcado la casilla de newsletter pueden recibir novedades.</p>
+    </section>
+
+    <section id="mail" aria-label="Correos" hidden>
+      <section class="box welcome">
+        <div>
+          <h2>Bienvenida automática</h2>
+          <p class="caption">Al unirse a la lista de espera</p>
+        </div>
+        <div class="welcomeStats">
+          <span class="mint"><b id="accepted">—</b> Aceptados</span>
+          <span class="amber"><b id="pending">—</b> Pendientes</span>
+          <span class="red"><b id="failed">—</b> Fallidos</span>
+        </div>
+      </section>
+      <section class="box listBox">
+        <div class="subhead"><h2>Últimos envíos</h2><span class="caption">beta@studioai3d.com</span></div>
+        <div id="history"></div>
+      </section>
+      <p class="note">El historial muestra los últimos 20 envíos y excluye las pruebas. Resend confirma la aceptación del mensaje. La entrega en el buzón puede tardar o fallar.</p>
+    </section>
+
+    <section id="write" aria-label="Nuevo correo" hidden>
+      <div class="composer">
+        <form class="box editor" id="message" autocomplete="off" method="post">
+          <fieldset id="fields">
+            <legend>Destinatarios</legend>
+            <div class="fieldRow">
+              <label>Lista
+                <select id="audience">
+                  <option value="newsletter">Newsletter</option>
+                  <option value="launch">Lanzamiento de la beta</option>
+                </select>
+              </label>
+              <label>Idioma<select id="locale"></select></label>
+            </div>
+            <div class="reach">
+              <div><i data-icon="users"></i><b id="reach">—</b></div>
+              <p id="consent"></p>
+            </div>
+            <label>Asunto<input id="subject" type="text" maxlength="150" required placeholder="Escribe el asunto del correo"></label>
+            <label>Mensaje<textarea id="body" rows="8" maxlength="5000" required placeholder="Escribe tu mensaje…"></textarea></label>
+            <output class="caption" for="body" id="characters">0 / 5000</output>
+            <details id="buttonDetails">
+              <summary><i data-icon="link"></i>Añadir botón <span class="caption">Opcional</span></summary>
+              <div class="fieldRow">
+                <label>Texto del botón<input type="text" id="label" maxlength="60" placeholder="Ver novedades"></label>
+                <label>Enlace seguro<input type="url" id="link" maxlength="2048" placeholder="https://studioai3d.com/"></label>
+              </div>
+            </details>
+          </fieldset>
+        </form>
+        <section class="box preview">
+          <div class="subhead"><h2><i data-icon="eye"></i>Vista previa</h2></div>
+          <p class="from">De <b>beta@studioai3d.com</b></p>
+          <article id="example">
+            <div class="previewBrand">
+              <div class="brand"><img src="/assets/studioai3d.svg" width="25" height="25" alt=""><span>StudioAI <b>3D</b></span></div>
+              <span id="emailKind">Newsletter</span>
+            </div>
+            <img id="island" width="164" src="/assets/frames/faro-3d.webp" loading="lazy" alt="">
+            <h3 id="subjectOutput">Asunto del correo</h3>
+            <p id="bodyOutput">Tu mensaje aparecerá aquí.</p>
+            <span class="primary" id="labelOutput" hidden></span>
+            <footer><p id="footerReason"></p>beta@studioai3d.com <span>·</span> <u>Darme de baja</u></footer>
+          </article>
+          <p class="caption">El aspecto puede variar según la aplicación de correo. El texto se envía en el idioma en que lo escribas.</p>
+          <div class="buttons">
+            <button type="button" class="soft" id="test"><i data-icon="mail"></i>Enviarme prueba</button>
+            <button type="button" class="primary" id="review"><i data-icon="next"></i>Revisar envío</button>
+          </div>
+          <p id="composeStatus" role="status"></p>
+        </section>
+      </div>
+    </section>
+    <section id="progress" class="box" hidden aria-live="polite">
+      <div class="eyebrow"><i data-icon="send"></i>Correo de StudioAI 3D</div>
+      <h2 id="activeTitle"></h2>
+      <progress id="delivered" value="0" max="1" aria-label="Progreso del envío"></progress>
+      <p id="sendStatus"></p>
+      <p id="sendReason" class="caption"></p>
+      <div class="buttons">
+        <button id="pause" class="soft" hidden>Pausar tras el lote actual</button>
+        <button id="resume" class="primary" hidden>Continuar envío</button>
+        <a id="openHistory" class="soft" href="#correos" hidden>Ver historial</a>
+      </div>
+    </section>
+  </main>
+  <dialog id="confirm" aria-labelledby="dialogTitle">
+    <div class="eyebrow"><i data-icon="send"></i>Confirmación</div>
+    <h2 id="dialogTitle">Confirmar envío</h2>
+    <p id="confirmSubject"></p>
+    <p id="confirmSummary"></p>
+    <label class="ack"><input type="checkbox" id="checked"><span id="attest"></span></label>
+    <div class="buttons">
+      <button id="cancel" class="soft" autofocus>Cancelar</button>
+      <button id="send" class="primary" disabled>Enviar</button>
+    </div>
+  </dialog>
+</body>
+</html>

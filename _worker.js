@@ -18,16 +18,16 @@ function reply(status, headers = {}) {
 }
 
 // El límite se aplica también a peticiones que no indiquen Content-Length.
-async function readBody(stream) {
+async function readBody(stream, limit = maxBytes) {
   if (!stream) return null;
   const reader = stream.getReader();
-  const bytes = new Uint8Array(maxBytes);
+  const bytes = new Uint8Array(limit);
   let length = 0;
   try {
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      if (value.byteLength > maxBytes - length) {
+      if (value.byteLength > limit - length) {
         await reader.cancel();
         return undefined;
       }
@@ -221,6 +221,11 @@ async function deliver(db, apiKey, id) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
+      // Una copia sin empaquetar nunca sirve desde ASSETS la carpeta de administración.
+      if (typeof adminRouter !== 'function') return reply(404);
+      return adminRouter(request, env, url);
+    }
     if (url.pathname !== endpoint) return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply(405, { Allow: 'POST' });
     if (!allowed.has(url.origin) || request.headers.get('Origin') !== url.origin) return reply(403);

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#101114">
+  <title>Acceso privado · StudioAI 3D</title>
+  <link rel="icon" href="/assets/studioai3d.svg">
+  <link rel="stylesheet" href="/admin/login.css">
+  <script defer src="/admin/login.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/assets/studioai3d.svg" width="36" height="36" alt="">StudioAI <span>3D</span></a>
+    <a class="return" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Volver a la web</a>
+  </header>
+  <main>
+    <div class="card">
+      <div class="drawing" aria-hidden="true">
+        <div class="orbit"></div><img src="/assets/frames/faro-3d.webp" alt="" width="1200" height="1200">
+        <span class="caption"><i></i> Faro de Bruma</span>
+      </div>
+      <section>
+        <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 15v2"/></svg> Acceso privado</div>
+        <h1 id="title">Panel de <span>administración</span></h1>
+        <p id="description">Gestiona la lista de espera, consulta las estadísticas y envía novedades a tu comunidad.</p>
+        <form id="access">
+          <div id="address">
+            <label for="email">Correo del propietario</label>
+            <input id="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="tu@correo.com" required>
+          </div>
+          <div id="verification" hidden>
+            <label for="code">Código de ocho dígitos</label>
+            <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" placeholder="00000000" disabled required>
+          </div>
+          <button type="submit" id="submit"><span>Recibir código</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <p id="feedback" role="alert"></p>
+        </form>
+        <button id="back" type="button" hidden>Volver a introducir el correo</button>
+        <p id="note">Solo el propietario puede recibir el código de acceso. Caduca en 10 minutos.</p>
+        <noscript>Activa JavaScript para acceder al panel privado.</noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

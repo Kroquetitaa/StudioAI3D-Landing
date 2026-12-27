@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
+import { fixtureDB } from './db.mjs';
 import { test } from 'node:test';
 import worker from '../_worker.js';
 
@@ -23,46 +23,7 @@ const accepted = () => Response.json({ id: randomUUID() });
 // Cada prueba tiene una base vacía. Se ejecuta el SQL real del Worker, sin
 // credenciales ni red. Como D1, batch ejecuta las sentencias en una transacción.
 function fixture(t, { mail = false, respond = accepted } = {}) {
-  const db = new DatabaseSync(':memory:');
-  t.after(() => db.close());
-  db.exec('PRAGMA foreign_keys = ON');
-  const counts = db.prepare('SELECT total_changes() AS total, changes() AS direct');
-  const binding = {
-    prepare(sql) {
-      let args = [];
-      function execute() {
-        // La tabla puede crearse en una sentencia anterior del mismo lote.
-        const before = counts.get().total;
-        const results = db.prepare(sql).all(...args).map(row => ({ ...row }));
-        const { total, direct } = counts.get();
-        const changes = total === before ? 0 : direct;
-        return { success: true, meta: { changes }, results };
-      }
-      return {
-        bind(...values) { args = values; return this; },
-        run: execute,
-        all: execute,
-        first(column) {
-          const [row] = execute().results;
-          if (!row) return null;
-          if (column === undefined) return row;
-          if (!Object.hasOwn(row, column)) throw new Error('D1_COLUMN_NOTFOUND');
-          return row[column];
-        }
-      };
-    },
-    batch(statements) {
-      db.exec('BEGIN');
-      try {
-        const results = statements.map(stmt => stmt.run());
-        db.exec('COMMIT');
-        return results;
-      } catch (error) {
-        db.exec('ROLLBACK');
-        throw error;
-      }
-    }
-  };
+  const {db,binding} = fixtureDB(t);
 
   // Interceptar incluso las pruebas sin proveedor evita cualquier salida a la red.
   const env = { WAITLIST: binding };
@@ -106,9 +67,9 @@ async function request(env, payload, expected = 200, options = {}) {
   return result.headers;
 }
 
-test('solo la ruta exacta de altas invoca la API y las demás conservan los recursos', async () => {
+test('solo las altas y la administración invocan el Worker', async () => {
   const routes = JSON.parse(readFileSync(new URL('../_routes.json', import.meta.url), 'utf8'));
-  assert.deepEqual(routes, { version: 1, include: ['/api/waitlist'], exclude: [] });
+  assert.deepEqual(routes, { version: 1, include: ['/api/waitlist', '/admin', '/admin/*'], exclude: [] });
   const env = { ASSETS: { fetch: req => new Response(req.url) } };
   for (const path of ['/', '/assets/hero.js', '/api/other', '/api/waitlist/']) {
     const req = new Request(site + path);
